@@ -41,12 +41,12 @@ Initial Project
 
 # Week 2
 ### Ratchapon Klinprathum
-> --
+> — เขียน docs 
 ### Witchapon Kangwanpanitch
-> --
+> -- เพิ่ม page.js
 ### Kandil Reemtohsun
-> --
+> -- ปรับปรุงปุ่มตั้งค่าใน gameplay
 ### Thanawat Cauynukul
-> --
+> — ปรับปรุงปุ่มส่วน homepage
 ### Thanapat Khumpiboon
-> --
+> -- ปรับปรุงปุ่มในส่วน tutorial
