@@ -2,10 +2,21 @@
 import { ref } from "vue";
 import { Page } from "./consts";
 import { GameManager } from "./utils/game-mananger";
-import { Play, Book, Home, Settings } from "lucide-vue-next";
+import { Play, Book, Home, Settings, SendHorizonal } from "lucide-vue-next";
 
 let page = ref(Page.Home);
+let guessedWord = ref("");
 let gameManager = ref(new GameManager());
+
+const submitWord = () => {
+  if (!gameManager.value.checkWord(guessedWord.value)) return;
+
+  guessedWord.value = "";
+};
+
+const nextLevel = () => {
+  gameManager.value.nextLevel();
+};
 </script>
 
 <template>
@@ -48,36 +59,77 @@ let gameManager = ref(new GameManager());
           <Home :size="18" />
         </button>
         <p class="ml-auto">
-          {{ "Level 1" }}
+          {{ `Level ${gameManager.getCurrentLevel() + 1}` }}
         </p>
         <button class="btn btn-square ml-auto">
           <Settings :size="18" />
         </button>
       </div>
 
-      <!-- Words Table -->
-      <div class="hero mt-24">
-        <div class="hero-content">
-          <div class="flex flex-col gap-2">
-            <div
-              v-for="(row, rowIndex) in gameManager.getCurrentGame().grid"
-              :key="rowIndex"
-              class="flex gap-2"
-            >
+      <div>
+        <!-- Words Table -->
+        <div class="hero mt-24">
+          <div class="hero-content">
+            <div class="flex flex-col gap-2">
               <div
-                v-for="(cell, cellIndex) in row"
-                :key="cellIndex"
-                :class="['w-12 h-12 flex items-center justify-center']"
+                v-for="(row, rowIndex) in gameManager.getCurrentGame().grid"
+                :key="rowIndex"
+                class="flex gap-2"
               >
                 <div
-                  class="bg-white text-black flex items-center justify-center w-full h-full rounded-xl"
-                  v-if="cell !== ''"
+                  v-for="(cell, cellIndex) in row"
+                  :key="cellIndex"
+                  :class="['w-12 h-12 flex items-center justify-center']"
                 >
-                  {{ cell }}
+                  <div
+                    v-if="cell !== ''"
+                    :class="[
+                      'flex items-center justify-center w-full h-full rounded-xl',
+                      gameManager.getCurrentGame().revealedCells[rowIndex][
+                        cellIndex
+                      ]
+                        ? 'bg-white text-black'
+                        : 'bg-gray-500 text-gray-500',
+                    ]"
+                  >
+                    {{
+                      gameManager.getCurrentGame().revealedCells[rowIndex][
+                        cellIndex
+                      ]
+                        ? cell
+                        : "?"
+                    }}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Input for guessing words -->
+        <div class="flex justify-center items-center gap-2 mt-12">
+          <input
+            v-model="guessedWord"
+            @keyup.enter="submitWord"
+            placeholder="Enter a word"
+            class="input"
+          />
+          <button @click="submitWord" class="btn btn-info">
+            <SendHorizonal :size="18" />
+            Submit
+          </button>
+        </div>
+
+        <div class="flex justify-center mt-24">
+          <button
+            @click="nextLevel"
+            :class="`btn ${
+              gameManager.isLevelComplete() ? 'btn-success' : 'btn-disabled'
+            }`"
+          >
+            <SendHorizonal :size="18" />
+            Next
+          </button>
         </div>
       </div>
     </div>
