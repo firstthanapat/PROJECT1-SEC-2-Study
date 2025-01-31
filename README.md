@@ -28,13 +28,13 @@
 
 # รายชื่อสมาชิก
 
-| รหัสนักศึกษา  | ชื่อ-นามสกุล               |
-|----------------|----------------------------|
-| 66130500074    | Ratchapon Klinprathum     |
-| 66130500078    | Witchapon Kangwanpanitch  |
-| 66130500090    | Kandil Reemtohsun         |
-| 66130500098    | Thanawat Cauynukul        |
-| 66130500103    | Thanapat Khumpiboon       |
+| รหัสนักศึกษา  | ชื่อ-นามสกุล               | หน้าที่                         |
+|----------------|----------------------------|------------------------|
+| 66130500074    | Ratchapon Klinprathum     | Business login (check win,draw word table), game manager  |
+| 66130500078    | Witchapon Kangwanpanitch  | Setting, shuffle Letter                     |
+| 66130500090    | Kandil Reemtohsun         | Soundeffect, background music               |
+| 66130500098    | Thanawat Cauynukul        | Ux/Ui, changebackground                     |
+| 66130500103    | Thanapat Khumpiboon       | Time, hints, how to play                    |
 
 # Week 1
 Initial Project
