@@ -7,6 +7,7 @@ import { Play, Book, Home, Settings, SendHorizonal } from "lucide-vue-next";
 let page = ref(Page.Home);
 let guessedWord = ref("");
 let gameManager = ref(new GameManager());
+let timeleft = ref(180)
 
 const submitWord = () => {
   if (!gameManager.value.checkWord(guessedWord.value)) return;
@@ -15,8 +16,32 @@ const submitWord = () => {
 };
 
 const nextLevel = () => {
+  clearInterval(interval)
   gameManager.value.nextLevel();
+  resettime()
+  setInterval(updatetime,1000)
 };
+
+
+//Timeleft
+const resettime = () => {
+  timeleft.value = 180
+}
+const updatetime = () => {
+  if (timeleft.value > 0) {
+    timeleft.value--
+  }
+}
+const formattime = (Totaltime) => {
+    const minutes = Math.floor(Totaltime/ 60)
+    const Seconds = Totaltime % 60
+
+    return  `${minutes.toString().padStart(2,'0')}:${Seconds.toString().padStart(2,'0')}`
+}
+
+
+const interval = setInterval(updatetime,1000)
+
 </script>
 
 <template>
@@ -38,7 +63,7 @@ const nextLevel = () => {
           </div>
 
           <div class="flex flex-col ml-auto mr-auto mt-8 max-w-32 gap-4">
-            <button class="btn btn-success" @click="page = Page.Play">
+            <button class="btn btn-success" @click= "resettime();page = Page.Play">
               <Play :size="18" />
               Play
             </button>
@@ -58,9 +83,14 @@ const nextLevel = () => {
         <button class="btn btn-square" @click="page = Page.Home">
           <Home :size="18" />
         </button>
-        <p class="ml-auto">
+        <div class="ml-auto">
+        <p>
           {{ `Level ${gameManager.getCurrentLevel() + 1}` }}
         </p>
+        <p>
+          {{ formattime(timeleft) }}
+        </p>
+      </div>
         <button class="btn btn-square ml-auto">
           <Settings :size="18" />
         </button>
