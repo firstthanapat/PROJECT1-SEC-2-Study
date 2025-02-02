@@ -2,12 +2,13 @@
 import { ref } from "vue";
 import { Page } from "./consts";
 import { GameManager } from "./utils/game-mananger";
-import { Play, Book, Home, Settings, SendHorizonal } from "lucide-vue-next";
+import { Play, Book, Home, Settings, SendHorizonal, X } from "lucide-vue-next";
 
 let page = ref(Page.Home);
 let guessedWord = ref("");
 let gameManager = ref(new GameManager());
 let timeleft = ref(180)
+let isSettingsOpen = ref(false);
 
 const submitWord = () => {
   if (!gameManager.value.checkWord(guessedWord.value)) return;
@@ -45,8 +46,8 @@ const interval = setInterval(updatetime,1000)
 </script>
 
 <template>
-  <div class="bg-base-200">
-    <!-- Home Page  -->
+  <div class="bg-base-200 relative">
+    <!-- Home Page -->
     <div class="hero min-h-screen" v-if="page === Page.Home">
       <div class="hero-content text-center">
         <div>
@@ -76,7 +77,7 @@ const interval = setInterval(updatetime,1000)
       </div>
     </div>
 
-    <!-- Game Page  -->
+    <!-- Game Page -->
     <div class="h-screen p-4" v-if="page === Page.Play">
       <!-- Nav bar -->
       <div class="flex items-center w-full">
@@ -91,10 +92,28 @@ const interval = setInterval(updatetime,1000)
           {{ formattime(timeleft) }}
         </p>
       </div>
-        <button class="btn btn-square ml-auto">
+
+        <button class="btn btn-square ml-auto" @click="isSettingsOpen = true">
           <Settings :size="18" />
         </button>
       </div>
+
+      <!-- Settings Modal -->
+    <div
+      v-if="isSettingsOpen"
+      class="fixed inset-0 bg-black/30 flex justify-center items-center"
+    >
+      <div class="bg-white p-6 rounded-lg shadow-lg w-96 relative">
+        <button
+          class="absolute top-2 right-2 btn btn-sm btn-circle"
+          @click="isSettingsOpen = false"
+        >
+          <X :size="18" />
+        </button>
+        <h2 class="text-xl font-bold mb-4">Settings</h2>
+        <p>⚙️ Here you can add settings options</p>
+      </div>
+    </div>
 
       <div>
         <!-- Words Table -->
@@ -113,19 +132,15 @@ const interval = setInterval(updatetime,1000)
                 >
                   <div
                     v-if="cell !== ''"
-                    :class="[
+                    :class="[ 
                       'flex items-center justify-center w-full h-full rounded-xl',
-                      gameManager.getCurrentGame().revealedCells[rowIndex][
-                        cellIndex
-                      ]
+                      gameManager.getCurrentGame().revealedCells[rowIndex][cellIndex]
                         ? 'bg-white text-black'
-                        : 'bg-gray-500 text-gray-500',
+                        : 'bg-gray-500 text-gray-500'
                     ]"
                   >
                     {{
-                      gameManager.getCurrentGame().revealedCells[rowIndex][
-                        cellIndex
-                      ]
+                      gameManager.getCurrentGame().revealedCells[rowIndex][cellIndex]
                         ? cell
                         : "?"
                     }}
@@ -153,9 +168,7 @@ const interval = setInterval(updatetime,1000)
         <div class="flex justify-center mt-24">
           <button
             @click="nextLevel"
-            :class="`btn ${
-              gameManager.isLevelComplete() ? 'btn-success' : 'btn-disabled'
-            }`"
+            :class="`btn ${gameManager.isLevelComplete() ? 'btn-success' : 'btn-disabled'}`"
           >
             <SendHorizonal :size="18" />
             Next
@@ -166,4 +179,7 @@ const interval = setInterval(updatetime,1000)
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+
+
+</style>
