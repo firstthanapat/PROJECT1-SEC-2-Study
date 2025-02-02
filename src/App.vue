@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { Page } from "./consts";
 import { GameManager } from "./utils/game-mananger";
-import { Play, Book, Home, Settings, SendHorizonal, X } from "lucide-vue-next";
+import { Play, Book, Home, Settings, SendHorizonal, X, Volume2, VolumeOffIcon } from "lucide-vue-next";
 
 let page = ref(Page.Home);
 let guessedWord = ref("");
@@ -43,6 +43,11 @@ const formattime = (Totaltime) => {
 
 const interval = setInterval(updatetime,1000)
 
+  //mutesound
+  const isMuted = ref(false)
+  const toggleMute = () =>{
+    isMuted.value = !isMuted.value
+  }
 </script>
 
 <template>
@@ -92,10 +97,16 @@ const interval = setInterval(updatetime,1000)
           {{ formattime(timeleft) }}
         </p>
       </div>
-
+        <div class="flex flex-col ml-auto">
         <button class="btn btn-square ml-auto" @click="isSettingsOpen = true">
           <Settings :size="18" />
         </button>
+        <button class="btn btn-square mt-2" @click="toggleMute">
+          <Volume2 v-if="!isMuted" :size="18" />
+          <VolumeOffIcon v-else :size="18"/>
+        </button>
+
+      </div>
       </div>
 
       <!-- Settings Modal -->
@@ -112,6 +123,7 @@ const interval = setInterval(updatetime,1000)
         </button>
         <h2 class="text-xl font-bold mb-4">Settings</h2>
         <p>⚙️ Here you can add settings options</p>
+
       </div>
     </div>
 
