@@ -2,13 +2,25 @@
 import { ref } from "vue";
 import { Page } from "./consts";
 import { GameManager } from "./utils/game-mananger";
-import { Play, Book, Home, Settings, SendHorizonal, X, Volume2, VolumeOffIcon } from "lucide-vue-next";
+import {
+  Play,
+  Book,
+  Home,
+  Settings,
+  SendHorizonal,
+  X,
+  Volume2,
+  VolumeOffIcon,
+  ChevronDown
+} from "lucide-vue-next";
 
 let page = ref(Page.Home);
 let guessedWord = ref("");
 let gameManager = ref(new GameManager());
-let timeleft = ref(180)
+let timeleft = ref(180);
 let isSettingsOpen = ref(false);
+// theme
+let selectedTheme = ref("dark");
 
 const submitWord = () => {
   if (!gameManager.value.checkWord(guessedWord.value)) return;
@@ -17,41 +29,55 @@ const submitWord = () => {
 };
 
 const nextLevel = () => {
-  clearInterval(interval)
+  clearInterval(interval);
   gameManager.value.nextLevel();
-  resettime()
-  setInterval(updatetime,1000)
+  resettime();
+  setInterval(updatetime, 1000);
 };
-
 
 //Timeleft
 const resettime = () => {
-  timeleft.value = 180
-}
+  timeleft.value = 180;
+};
 const updatetime = () => {
   if (timeleft.value > 0) {
-    timeleft.value--
+    timeleft.value--;
   }
-}
+};
 const formattime = (Totaltime) => {
-    const minutes = Math.floor(Totaltime/ 60)
-    const Seconds = Totaltime % 60
+  const minutes = Math.floor(Totaltime / 60);
+  const Seconds = Totaltime % 60;
 
-    return  `${minutes.toString().padStart(2,'0')}:${Seconds.toString().padStart(2,'0')}`
-}
+  return `${minutes.toString().padStart(2, "0")}:${Seconds.toString().padStart(
+    2,
+    "0"
+  )}`;
+};
 
+const interval = setInterval(updatetime, 1000);
 
-const interval = setInterval(updatetime,1000)
+//mutesound
+const isMuted = ref(false);
+const toggleMute = () => {
+  isMuted.value = !isMuted.value;
+};
 
-  //mutesound
-  const isMuted = ref(false)
-  const toggleMute = () =>{
-    isMuted.value = !isMuted.value
-  }
+// theme
+const colors = [
+  { namecolor: "light" },
+  { namecolor: "dark" },
+  { namecolor: "retro" },
+  { namecolor: "synthwave" },
+  { namecolor: "night" },
+  { namecolor: "valentine" },
+];
+const setTheme = (theme) => {
+  selectedTheme.value = theme;
+};
 </script>
 
 <template>
-  <div class="bg-base-200 relative">
+  <div class="bg-base-200 relative" :data-theme="selectedTheme">
     <!-- Home Page -->
     <div class="hero min-h-screen" v-if="page === Page.Home">
       <div class="hero-content text-center">
@@ -69,7 +95,13 @@ const interval = setInterval(updatetime,1000)
           </div>
 
           <div class="flex flex-col ml-auto mr-auto mt-8 max-w-32 gap-4">
-            <button class="btn btn-success" @click= "resettime();page = Page.Play">
+            <button
+              class="btn btn-success"
+              @click="
+                resettime();
+                page = Page.Play;
+              "
+            >
               <Play :size="18" />
               Play
             </button>
@@ -90,42 +122,66 @@ const interval = setInterval(updatetime,1000)
           <Home :size="18" />
         </button>
         <div class="ml-auto">
-        <p>
-          {{ `Level ${gameManager.getCurrentLevel() + 1}` }}
-        </p>
-        <p>
-          {{ formattime(timeleft) }}
-        </p>
-      </div>
+          <p>
+            {{ `Level ${gameManager.getCurrentLevel() + 1}` }}
+          </p>
+          <p>
+            {{ formattime(timeleft) }}
+          </p>
+        </div>
         <div class="flex flex-col ml-auto">
-        <button class="btn btn-square ml-auto" @click="isSettingsOpen = true">
-          <Settings :size="18" />
-        </button>
-        <button class="btn btn-square mt-2" @click="toggleMute">
-          <Volume2 v-if="!isMuted" :size="18" />
-          <VolumeOffIcon v-else :size="18"/>
-        </button>
-
-      </div>
+          <button class="btn btn-square ml-auto" @click="isSettingsOpen = true">
+            <Settings :size="18" />
+          </button>
+          <button class="btn btn-square mt-2" @click="toggleMute">
+            <Volume2 v-if="!isMuted" :size="18" />
+            <VolumeOffIcon v-else :size="18" />
+          </button>
+        </div>
       </div>
 
       <!-- Settings Modal -->
-    <div
-      v-if="isSettingsOpen"
-      class="fixed inset-0 bg-black/30 flex justify-center items-center"
-    >
-      <div class="bg-white p-6 rounded-lg shadow-lg w-96 relative">
-        <button
-          class="absolute top-2 right-2 btn btn-sm btn-circle"
-          @click="isSettingsOpen = false"
-        >
-          <X :size="18" />
-        </button>
-        <h2 class="text-xl font-bold mb-4">Settings</h2>
-        <p>⚙️ Here you can add settings options</p>
-
+      <div
+        v-if="isSettingsOpen"
+        class="fixed inset-0 bg-black/30 flex justify-center items-center"
+      >
+        <div class="bg-white p-6 rounded-lg shadow-lg w-96 relative">
+          <button
+            class="absolute top-2 right-2 btn btn-sm btn-circle"
+            @click="isSettingsOpen = false"
+          >
+            <X :size="18" />
+          </button>
+          <h2 class="text-xl font-bold mb-4 text-black">Settings</h2>
+          <div class="dropdown dropdown-bottom dropdown-end">
+            <div tabindex="0" role="button" class="btn m-1 w-35">
+              Theme
+              <ChevronDown :size="18"/>
+            </div>
+            <ul
+              tabindex="0"
+              class="dropdown-content rounded-box z-[1] py-2 w-35 h-auto mr-2 mt-3 rounded-md shadow-lg"
+              :data-theme="selectedTheme"
+            >
+              <li
+                v-for="(color, index) in colors"
+                class="p-2 rounded-md my-2 mx-2 pl-3 text-sm hover:bg-gray-200"
+                @click="setTheme(color.namecolor)"
+                :class="
+                  (selectedTheme === 'light' ? 'text-black' : '',
+                  selectedTheme === 'dark' ? 'text-white' : '',
+                  selectedTheme === 'retro' ? 'text-black' : '')
+                "
+              >
+                <div class="flex justify-between items-center">
+                  <p class="">{{ color.namecolor }}</p>
+                  <p :data-theme="color.namecolor" class="w-5 h-5"></p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
 
       <div>
         <!-- Words Table -->
@@ -144,15 +200,19 @@ const interval = setInterval(updatetime,1000)
                 >
                   <div
                     v-if="cell !== ''"
-                    :class="[ 
+                    :class="[
                       'flex items-center justify-center w-full h-full rounded-xl',
-                      gameManager.getCurrentGame().revealedCells[rowIndex][cellIndex]
+                      gameManager.getCurrentGame().revealedCells[rowIndex][
+                        cellIndex
+                      ]
                         ? 'bg-white text-black'
-                        : 'bg-gray-500 text-gray-500'
+                        : 'bg-gray-500 text-gray-500',
                     ]"
                   >
                     {{
-                      gameManager.getCurrentGame().revealedCells[rowIndex][cellIndex]
+                      gameManager.getCurrentGame().revealedCells[rowIndex][
+                        cellIndex
+                      ]
                         ? cell
                         : "?"
                     }}
@@ -180,7 +240,9 @@ const interval = setInterval(updatetime,1000)
         <div class="flex justify-center mt-24">
           <button
             @click="nextLevel"
-            :class="`btn ${gameManager.isLevelComplete() ? 'btn-success' : 'btn-disabled'}`"
+            :class="`btn ${
+              gameManager.isLevelComplete() ? 'btn-success' : 'btn-disabled'
+            }`"
           >
             <SendHorizonal :size="18" />
             Next
@@ -191,7 +253,4 @@ const interval = setInterval(updatetime,1000)
   </div>
 </template>
 
-<style scoped>
-
-
-</style>
+<style scoped></style>
