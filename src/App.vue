@@ -167,6 +167,7 @@ const setTheme = (theme) => {
                 v-for="(color, index) in colors"
                 class="p-2 rounded-md my-2 mx-2 pl-3 text-sm hover:bg-gray-200"
                 @click="setTheme(color.namecolor)"
+                :key="index"
                 :class="
                   (selectedTheme === 'light' ? 'text-black' : '',
                   selectedTheme === 'dark' ? 'text-white' : '',

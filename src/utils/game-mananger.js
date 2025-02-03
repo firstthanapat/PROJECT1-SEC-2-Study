@@ -6,6 +6,10 @@ export class GameManager {
         ["", "W", "", ""],
         ["", "L", "", ""],
       ],
+      revealedCells: [
+        [0, 0],
+        [0, 2],
+      ],
     },
     {
       grid: [
@@ -14,6 +18,13 @@ export class GameManager {
         ["", "", "T", "E", "N"],
         ["", "", "", "G", ""],
         ["", "", "", "G", ""],
+      ],
+      revealedCells: [
+        [0, 1],
+        [0, 2],
+        [2, 2],
+        [2, 4],
+        [4, 3],
       ],
     },
   ];
@@ -26,8 +37,16 @@ export class GameManager {
   }
 
   initializeRevealedCells() {
-    this.revealedCells = this.levels[this.currentLevel].grid.map((row) =>
-      row.map((cell) => cell === "")
+    const level = this.levels[this.currentLevel];
+    this.revealedCells = level.grid.map((row, rowIndex) =>
+      row.map(
+        (cell, cellIndex) =>
+          cell === "" ||
+          level.revealedCells.some(
+            (revealedCell) =>
+              revealedCell[0] === rowIndex && revealedCell[1] === cellIndex
+          )
+      )
     );
   }
 
@@ -47,7 +66,7 @@ export class GameManager {
 
     word = word.toUpperCase();
 
-    const grid =  this.levels[this.currentLevel].grid;
+    const grid = this.levels[this.currentLevel].grid;
 
     for (let row = 0; row < grid.length; row++) {
       for (let col = 0; col < grid[row].length; col++) {
@@ -61,16 +80,22 @@ export class GameManager {
             horizontalMatch = false;
           }
 
-          if ((grid[row + wordIndex] && grid[row + wordIndex][col]) !== word[wordIndex]) {
+          if (
+            (grid[row + wordIndex] && grid[row + wordIndex][col]) !==
+            word[wordIndex]
+          ) {
             verticalMatch = false;
           }
-  
+
           if (wordIndex === word.length - 1) {
             if (grid[row][col + wordIndex + 1] || grid[row][col - 1]) {
               horizontalMatch = false;
             }
 
-            if ((grid[row + wordIndex + 1] && grid[row + wordIndex + 1][col]) || (grid[row - 1] && grid[row - 1][col])) {
+            if (
+              (grid[row + wordIndex + 1] && grid[row + wordIndex + 1][col]) ||
+              (grid[row - 1] && grid[row - 1][col])
+            ) {
               verticalMatch = false;
             }
           }
