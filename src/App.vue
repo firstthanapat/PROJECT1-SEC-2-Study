@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { ref ,watch} from "vue";
 import { Page } from "./consts";
 import { GameManager } from "./utils/game-mananger";
 import {
@@ -69,11 +69,15 @@ const formattime = (Totaltime) => {
 
 const interval = setInterval(updatetime, 1000);
 
-//mutesound
-const isMuted = ref(false);
-const toggleMute = () => {
-  isMuted.value = !isMuted.value;
-};
+//Background music
+const volumeLevel = ref(100)
+const audioElement = ref(null)
+watch(volumeLevel, (newVolume) => {
+  if (audioElement.value) {
+    audioElement.value.volume = newVolume / 100
+  }
+})
+
 
 // theme
 const colors = [
@@ -129,6 +133,8 @@ const setTheme = (theme) => {
 
     <!-- Game Page -->
     <div class="h-screen p-4" v-if="page === Page.Play">
+      <!-- Background Music -->
+      <audio ref="audioElement" src="sounds/background-music.mp3" loop autoplay></audio>
       <!-- Nav bar -->
       <div class="flex items-center w-full">
         <button class="btn btn-square" @click="page = Page.Home">
@@ -146,10 +152,6 @@ const setTheme = (theme) => {
           <button class="btn btn-square ml-auto" @click="isSettingsOpen = true">
             <Settings :size="18" />
           </button>
-          <button class="btn btn-square mt-2" @click="toggleMute">
-            <Volume2 v-if="!isMuted" :size="18" />
-            <VolumeOffIcon v-else :size="18" />
-          </button>
         </div>
       </div>
 
@@ -166,6 +168,22 @@ const setTheme = (theme) => {
             <X :size="18" />
           </button>
           <h2 class="text-xl font-bold mb-4 text-black">Settings</h2>
+          <!-- Volume Control -->
+          <div class="mt-4">
+            <label class="text-black flex items-center gap-2">
+              <Volume2 v-if="volumeLevel > 0" :size="18" />
+              <VolumeOffIcon v-else :size="18" />
+              Volume
+            </label>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              v-model="volumeLevel"
+              class="w-full mt-2"
+            />
+            <p class="text-black text-sm mt-1">{{ volumeLevel }}%</p>
+          </div>
           <div class="dropdown dropdown-bottom dropdown-end">
             <div tabindex="0" role="button" class="btn m-1 w-35">
               Theme
