@@ -2,14 +2,15 @@ export class GameManager {
   levels = [
     {
       grid: [
+        ["", "", "", ""],
         ["D", "O", "G", ""],
         ["", "W", "", ""],
         ["", "L", "", ""],
       ],
       revealedCells: [
         [0, 0],
-        [0, 2],
       ],
+      word: ['D','W','O','G','L'],
     },
     {
       grid: [
@@ -21,11 +22,8 @@ export class GameManager {
       ],
       revealedCells: [
         [0, 1],
-        [0, 2],
-        [2, 2],
-        [2, 4],
-        [4, 3],
       ],
+      word: ['C','T','N','E','G','A'],
     },
   ];
 
@@ -59,6 +57,19 @@ export class GameManager {
 
   getCurrentLevel() {
     return this.currentLevel;
+  }
+
+  getCurrentLevelTitle() {
+    return this.levels[this.currentLevel].title;
+  }
+
+  getWord (){
+    return this.levels[this.currentLevel].word;
+  }
+
+  shuffleWord() {
+    const word = [...this.getWord()];
+    return word.sort(() => Math.random() - 0.5); 
   }
 
   checkWord(word) {

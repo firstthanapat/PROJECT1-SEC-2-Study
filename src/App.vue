@@ -11,7 +11,8 @@ import {
   X,
   Volume2,
   VolumeOffIcon,
-  ChevronDown
+  ChevronDown,
+  Shuffle,
 } from "lucide-vue-next";
 
 let page = ref(Page.Home);
@@ -33,6 +34,18 @@ const nextLevel = () => {
   gameManager.value.nextLevel();
   resettime();
   setInterval(updatetime, 1000);
+  currentLevelWord.value = gameManager.value.shuffleWord();
+};
+
+//Shuffle
+const currentLevelWord = ref(gameManager.value.shuffleWord());
+const shuffleCurrentWord = () => {
+  currentLevelWord.value = gameManager.value.shuffleWord();
+};
+
+//SelectWord
+const selectChar = (char) => {
+  guessedWord.value += char;
 };
 
 //Timeleft
@@ -156,7 +169,7 @@ const setTheme = (theme) => {
           <div class="dropdown dropdown-bottom dropdown-end">
             <div tabindex="0" role="button" class="btn m-1 w-35">
               Theme
-              <ChevronDown :size="18"/>
+              <ChevronDown :size="18" />
             </div>
             <ul
               tabindex="0"
@@ -186,9 +199,9 @@ const setTheme = (theme) => {
 
       <div>
         <!-- Words Table -->
-        <div class="hero mt-24">
+        <div class="hero mt-15 ml-10">
           <div class="hero-content">
-            <div class="flex flex-col gap-2">
+            <div class="flex flex-col gap-2 min-w-[350px] min-h-[350px]">
               <div
                 v-for="(row, rowIndex) in gameManager.getCurrentGame().grid"
                 :key="rowIndex"
@@ -197,12 +210,14 @@ const setTheme = (theme) => {
                 <div
                   v-for="(cell, cellIndex) in row"
                   :key="cellIndex"
-                  :class="['w-12 h-12 flex items-center justify-center']"
+                  :class="[
+                    'w-12 h-12  flex items-center justify-center flex-shrink-0',
+                  ]"
                 >
                   <div
                     v-if="cell !== ''"
                     :class="[
-                      'flex items-center justify-center w-full h-full rounded-xl',
+                      'flex items-center justify-center w-full h-full rounded-xl overflow-hidden',
                       gameManager.getCurrentGame().revealedCells[rowIndex][
                         cellIndex
                       ]
@@ -225,20 +240,42 @@ const setTheme = (theme) => {
         </div>
 
         <!-- Input for guessing words -->
-        <div class="flex justify-center items-center gap-2 mt-12">
-          <input
-            v-model="guessedWord"
-            @keyup.enter="submitWord"
-            placeholder="Enter a word"
-            class="input"
-          />
-          <button @click="submitWord" class="btn btn-info">
-            <SendHorizonal :size="18" />
-            Submit
-          </button>
+        <div class="flex flex-col justify-center items-center gap-2 mt-12">
+          <div class="flex mb-4">
+            <div class="mr-20">
+              <button
+                @click="shuffleCurrentWord"
+                class="px-4 py-2 bg-green-500 text-white cursor-pointer rounded-full bg-transparent border border-2 border-gray"
+              >
+                <Shuffle :data-theme="selectedTheme"></Shuffle>
+              </button>
+            </div>
+            <ul class="flex gap-3 flex-wrap justify-center mr-40">
+              <li
+                v-for="(char, index) in currentLevelWord"
+                :key="index"
+                @click="selectChar(char)"
+                class="flex justify-center items-center w-12 h-12 bg-blue-500 text-white rounded-full cursor-pointer hover:bg-blue-400 transition duration-200"
+              >
+                {{ char }}
+              </li>
+            </ul>
+          </div>
+          <div class="flex items-center justify-center w-full mt-10">
+            <input
+              v-model="guessedWord"
+              @keyup.enter="submitWord"
+              placeholder="Enter a word"
+              class="input w-70"
+            />
+            <button @click="submitWord" class="btn btn-info ml-4">
+              <SendHorizonal :size="18" />
+              Check
+            </button>
+          </div>
         </div>
 
-        <div class="flex justify-center mt-24">
+        <div class="flex justify-center mt-15">
           <button
             @click="nextLevel"
             :class="`btn ${
@@ -264,6 +301,7 @@ const setTheme = (theme) => {
           </div>
         </div>
       </div>
+
     </div>
   </div>
 </template>
