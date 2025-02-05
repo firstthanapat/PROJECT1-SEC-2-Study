@@ -250,6 +250,20 @@ const setTheme = (theme) => {
           </button>
         </div>
       </div>
+      <div v-if="timeleft === 0"
+        class="fixed inset-0 flex items-center justify-center bg-black/70 text-white text-center">
+        <div class="bg-gray-800 p-10 rounded-xl shadow-lg w-[500px]">
+          <h1 class="text-4xl font-bold mb-8">Time's Up!</h1>
+          <div class="flex gap-6 justify-center">
+            <button @click="page = Page.Home;gameManager.resetGame()" class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
+              Home
+            </button>
+            <button @click="gameManager.resetGame(); resettime();"  class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
+              Try Again
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
