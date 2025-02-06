@@ -134,12 +134,12 @@ export class GameManager {
       }
     }
   }
-  
+
   revealCell(row, col) {
-    const currentGame = this.getCurrentGame(); // เรียกใช้ฟังก์ชันให้ได้ค่าเกมปัจจุบันก่อน
+    const currentGame = this.getCurrentGame(); // ดึงค่าเกมปัจจุบัน
     if (
-        currentGame.revealedCells[row] && // ตรวจสอบว่า row มีอยู่จริง
-        currentGame.revealedCells[row][col] !== undefined // ตรวจสอบว่า cell มีอยู่
+        currentGame.revealedCells[row] && // ตรวจ row
+        currentGame.revealedCells[row][col] !== undefined // ตรวจ cell 
     ) {
         currentGame.revealedCells[row][col] = true; // เปิดตัวอักษร
     } else {

@@ -40,6 +40,7 @@ const nextLevel = () => {
   // hintUsed.value = false;
   if (hintUsed.value < 3) {
     hintUsed.value++;
+    console.log(`hint++ from next level: ${hintUsed.value}`);
   }
 };
 
@@ -137,6 +138,7 @@ const setTheme = (theme) => {
 // reset Hint Count
 const resetHint = () => {
   hintUsed.value = 3;
+  console.log(`hint reset: ${hintUsed.value}`);
 };
 
 // Hint Function
@@ -158,6 +160,8 @@ const revealHintLetter = () => {
     const randomCell = unrevealedCells[Math.floor(Math.random() * unrevealedCells.length)];
     gameManager.value.revealCell(randomCell.row, randomCell.col);
     hintUsed.value--; // ลดจำนวน Hint ที่เหลือ
+
+    console.log(`Hint used: ${hintUsed.value}`);
   }
 };
 </script>
@@ -386,7 +390,7 @@ const revealHintLetter = () => {
         <div class="bg-gray-800 p-10 rounded-xl shadow-lg w-[500px]">
           <h1 class="text-4xl font-bold mb-8">Time's Up!</h1>
           <div class="flex gap-6 justify-center">
-            <button @click="page = Page.Home;gameManager.resetGame()" class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
+            <button @click="page = Page.Home;gameManager.resetGame(); resetHint()" class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
               Home
             </button>
             <button @click="gameManager.resetGame(); resetTime(); resetHint();"  class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
