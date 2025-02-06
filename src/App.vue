@@ -13,6 +13,7 @@ import {
   VolumeOffIcon,
   ChevronDown,
   Shuffle,
+  Lightbulb
 } from "lucide-vue-next";
 
 let page = ref(Page.Home);
@@ -22,6 +23,8 @@ let timeleft = ref(180);
 let isSettingsOpen = ref(false);
 // theme
 let selectedTheme = ref("dark");
+// Hint
+let hintUsed = ref(2);
 
 const submitWord = () => {
   if (!gameManager.value.checkWord(guessedWord.value)) return;
@@ -35,6 +38,8 @@ const nextLevel = () => {
   resettime();
   setInterval(updatetime, 1000);
   currentLevelWord.value = gameManager.value.shuffleWord();
+  // hintUsed.value = false;
+  hintUsed.value = 2;
 };
 
 //Shuffle
@@ -90,6 +95,64 @@ const colors = [
 ];
 const setTheme = (theme) => {
   selectedTheme.value = theme;
+};
+
+// // hint function
+// const revealHintLetter = () => {
+//   if (hintUsed.value) return; // ใช้ Hint ได้แค่ครั้งเดียว
+
+//   const currentGame = gameManager.value.getCurrentGame();
+//   const hiddenCells = [];
+
+//   // ค้นหาตัวอักษรที่ยังไม่ถูกเปิด
+//   for (let rowIndex = 0; rowIndex < currentGame.grid.length; rowIndex++) {
+//     for (let cellIndex = 0; cellIndex < currentGame.grid[rowIndex].length; cellIndex++) {
+//       if (
+//         currentGame.grid[rowIndex][cellIndex] !== "" &&
+//         currentGame.revealedCells[rowIndex] && // undefined row
+//         currentGame.revealedCells[rowIndex][cellIndex] === false
+//       ) {
+//         hiddenCells.push({ rowIndex, cellIndex });
+//       }
+//     }
+//   }
+
+//   if (hiddenCells.length > 0) {
+//     const randomCell = hiddenCells[Math.floor(Math.random() * hiddenCells.length)];
+    
+//     // ตรวจสอบก่อนเรียก revealCell
+//     if (
+//       currentGame.revealedCells[randomCell.rowIndex] && 
+//       currentGame.revealedCells[randomCell.rowIndex][randomCell.cellIndex] !== undefined
+//     ) {
+//       gameManager.value.revealCell(randomCell.rowIndex, randomCell.cellIndex);
+//       hintUsed.value = true;
+//     } else {
+//       console.error("Error: Trying to reveal an invalid cell");
+//     }
+//   }
+// };
+
+// Hint Function
+const revealHintLetter = () => {
+  const game = gameManager.value.getCurrentGame();
+  const unrevealedCells = [];
+
+  // ค้นหาตัวอักษรที่ยังไม่ถูกเปิด
+  for (let row = 0; row < game.grid.length; row++) {
+    for (let col = 0; col < game.grid[row].length; col++) {
+      if (game.grid[row][col] !== "" && !game.revealedCells[row][col]) {
+        unrevealedCells.push({ row, col });
+      }
+    }
+  }
+
+  // ถ้ามีตัวอักษรที่ยังไม่ถูกเปิด ให้สุ่ม 1 ตัวอักษรขึ้นมา
+  if (unrevealedCells.length > 0) {
+    const randomCell = unrevealedCells[Math.floor(Math.random() * unrevealedCells.length)];
+    gameManager.value.revealCell(randomCell.row, randomCell.col);
+    hintUsed.value--; // ลดจำนวน Hint ที่เหลือ
+  }
 };
 </script>
 
@@ -254,6 +317,13 @@ const setTheme = (theme) => {
                 </div>
               </div>
             </div>
+            <button @click="revealHintLetter" :disabled="hintUsed <= 0"
+              class="ml-4 w-14 h-14 bg-yellow-400 text-white font-bold rounded-full flex items-center justify-center shadow-lg 
+              hover:bg-yellow-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all">
+      💡     <span class="absolute text-xs bg-red-600 text-white w-5 h-5 rounded-full flex items-center justify-center -bottom-1 -right-1">
+                {{ hintUsed }}
+              </span>
+            </button>
           </div>
         </div>
 
@@ -324,4 +394,6 @@ const setTheme = (theme) => {
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+
+</style>
