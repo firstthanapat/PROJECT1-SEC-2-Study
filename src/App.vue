@@ -13,7 +13,6 @@ import {
   VolumeOffIcon,
   ChevronDown,
   Shuffle,
-  Lightbulb
 } from "lucide-vue-next";
 
 let page = ref(Page.Home);
@@ -24,7 +23,7 @@ let isSettingsOpen = ref(false);
 // theme
 let selectedTheme = ref("dark");
 // Hint
-let hintUsed = ref(2);
+let hintUsed = ref(3);
 
 const submitWord = () => {
   if (!gameManager.value.checkWord(guessedWord.value)) return;
@@ -35,11 +34,13 @@ const submitWord = () => {
 const nextLevel = () => {
   clearInterval(interval);
   gameManager.value.nextLevel();
-  resettime();
+  resetTime();
   setInterval(updatetime, 1000);
   currentLevelWord.value = gameManager.value.shuffleWord();
   // hintUsed.value = false;
-  hintUsed.value = 2;
+  if (hintUsed.value < 3) {
+    hintUsed.value++;
+  }
 };
 
 //Shuffle
@@ -54,7 +55,7 @@ const selectChar = (char) => {
 };
 
 //Timeleft
-const resettime = () => {
+const resetTime = () => {
   timeleft.value = 180;
 };
 const updatetime = () => {
@@ -62,7 +63,7 @@ const updatetime = () => {
     timeleft.value--;
   }
 };
-const formattime = (Totaltime) => {
+const formatTime = (Totaltime) => {
   const minutes = Math.floor(Totaltime / 60);
   const Seconds = Totaltime % 60;
 
@@ -133,6 +134,11 @@ const setTheme = (theme) => {
 //   }
 // };
 
+// reset Hint Count
+const resetHint = () => {
+  hintUsed.value = 3;
+};
+
 // Hint Function
 const revealHintLetter = () => {
   const game = gameManager.value.getCurrentGame();
@@ -178,7 +184,7 @@ const revealHintLetter = () => {
             <button
               class="btn btn-success"
               @click="
-                resettime();
+                resetTime();
                 page = Page.Play;
               "
             >
@@ -208,7 +214,7 @@ const revealHintLetter = () => {
             {{ `Level ${gameManager.getCurrentLevel() + 1}` }}
           </p>
           <p>
-            {{ formattime(timeleft) }}
+            {{ formatTime(timeleft) }}
           </p>
         </div>
         <div class="flex flex-col ml-auto">
@@ -383,7 +389,7 @@ const revealHintLetter = () => {
             <button @click="page = Page.Home;gameManager.resetGame()" class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
               Home
             </button>
-            <button @click="gameManager.resetGame(); resettime();"  class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
+            <button @click="gameManager.resetGame(); resetTime(); resetHint();"  class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
               Try Again
             </button>
           </div>
