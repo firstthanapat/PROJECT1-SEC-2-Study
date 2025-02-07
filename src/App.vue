@@ -84,6 +84,28 @@ watch(volumeLevel, (newVolume) => {
     audioElement.value.volume = newVolume / 100
   }
 })
+watch(page, (newPage) => {
+  if (newPage === Page.Play) {
+    volumeLevel.value = 100
+  }
+})
+// sound effect
+const clickSound = () =>{
+  const sound = new Audio("/sounds/clicksound.wav")
+  sound.play()
+}
+const hintSound = () => {
+  const hint = new Audio("/sounds/hint.mp3")
+  hint.play()
+}
+const shuffleSound = () => {
+  const shuffle = new Audio("/sounds/shuffle.mp3")
+  shuffle.play()
+}
+const nextSound = () => {
+  const next = new Audio("sounds/next.mp3")
+  next.play()
+}
 
 
 // theme
@@ -189,13 +211,16 @@ const revealHintLetter = () => {
               class="btn btn-success"
               @click="
                 resetTime();
+                clickSound();
                 page = Page.Play;
               "
             >
               <Play :size="18" />
               Play
             </button>
-            <button class="btn btn-info">
+            <button class="btn btn-info"
+              @click="clickSound();"
+            >
               <Book :size="18" />
               Tutorial
             </button>
@@ -327,7 +352,7 @@ const revealHintLetter = () => {
                 </div>
               </div>
             </div>
-            <button @click="revealHintLetter" :disabled="hintUsed <= 0"
+            <button @click="revealHintLetter(); hintSound();" :disabled="hintUsed <= 0"
               class="ml-4 w-14 h-14 bg-yellow-400 text-white font-bold rounded-full flex items-center justify-center shadow-lg 
               hover:bg-yellow-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all">
       💡     <span class="absolute text-xs bg-red-600 text-white w-5 h-5 rounded-full flex items-center justify-center -bottom-1 -right-1">
@@ -342,7 +367,7 @@ const revealHintLetter = () => {
           <div class="flex mb-4">
             <div class="mr-20">
               <button
-                @click="shuffleCurrentWord"
+                @click="shuffleCurrentWord(); shuffleSound();"
                 class="px-4 py-2 bg-green-500 text-white cursor-pointer rounded-full bg-transparent border border-2 border-gray"
               >
                 <Shuffle :data-theme="selectedTheme"></Shuffle>
@@ -366,7 +391,7 @@ const revealHintLetter = () => {
               placeholder="Enter a word"
               class="input w-70"
             />
-            <button @click="submitWord" class="btn btn-info ml-4">
+            <button @click="submitWord(); clickSound();" class="btn btn-info ml-4">
               <SendHorizonal :size="18" />
               Check
             </button>
@@ -375,7 +400,7 @@ const revealHintLetter = () => {
 
         <div class="flex justify-center mt-15">
           <button
-            @click="nextLevel"
+            @click="nextLevel(); nextSound();"
             :class="`btn ${
               gameManager.isLevelComplete() ? 'btn-success' : 'btn-disabled'
             }`"
@@ -390,7 +415,7 @@ const revealHintLetter = () => {
         <div class="bg-gray-800 p-10 rounded-xl shadow-lg w-[500px]">
           <h1 class="text-4xl font-bold mb-8">Time's Up!</h1>
           <div class="flex gap-6 justify-center">
-            <button @click="page = Page.Home;gameManager.resetGame(); resetHint()" class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
+            <button @click="page = Page.Home;gameManager.resetGame(); resetHint(); " class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
               Home
             </button>
             <button @click="gameManager.resetGame(); resetTime(); resetHint();"  class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
