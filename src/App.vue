@@ -13,6 +13,9 @@ import {
   VolumeOffIcon,
   ChevronDown,
   Shuffle,
+  Music4Icon,
+  Music3Icon,
+  Palette,
 } from "lucide-vue-next";
 
 let page = ref(Page.Home);
@@ -79,29 +82,29 @@ const formatTime = (Totaltime) => {
 const interval = setInterval(updatetime, 1000);
 
 //Background music
-const volumeLevel = ref(100)
+const bgmVolume = ref(100)
 const audioElement = ref(null)
-watch(volumeLevel, (newVolume) => {
+watch(bgmVolume, (newVolume) => {
   if (audioElement.value) {
     audioElement.value.volume = newVolume / 100
   }
-  updateSoundEffectsVolume(newVolume)
 })
 watch(page, (newPage) => {
   if (newPage === Page.Play) {
-    volumeLevel.value = 100
+    bgmVolume.value = 100
   }
 })
 // sound effect
-const updateSoundEffectsVolume = (newVolume) => {
+const sfxMuted = ref(false)
+watch(sfxMuted, (isMuted) => {
   soundEffects.forEach((sound) => {
-    sound.volume = newVolume / 100
+    sound.muted = isMuted
   })
-}
+})
 const soundEffects = []
 const createSound = (src) => {
   const audio = new Audio(src)
-  audio.volume = volumeLevel.value / 100
+  audio.muted = sfxMuted.value
   soundEffects.push(audio) 
   return audio
 }
@@ -276,20 +279,32 @@ const revealHintLetter = () => {
           <!-- Volume Control -->
           <div class="mt-4">
             <label class="text-black flex items-center gap-2">
-              <Volume2 v-if="volumeLevel > 0" :size="18" />
-              <VolumeOffIcon v-else :size="18" />
-              Volume
+              <Music4Icon v-if="bgmVolume > 0" :size="18" />
+              <Music3Icon v-else :size="18" />
+              Background Music
             </label>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              v-model="volumeLevel"
-              class="w-full mt-2"
-            />
-            <p class="text-black text-sm mt-1">{{ volumeLevel }}%</p>
+            <input type="range" min="0" max="100" v-model="bgmVolume" class="range range-primary w-full mt-2" />
+            <div class="flex justify-between text-xs text-gray-500 mt-1">
+              <span>0%</span>
+              <span>{{ bgmVolume }}%</span>
+              <span>100%</span>
+            </div>
+          </div>
+          <!-- Sound Effect Toggle Button -->
+          <div class="mt-4">
+            <label class="text-black flex items-center gap-2">
+              <Volume2 v-if="!sfxMuted" :size="18" />
+              <VolumeOffIcon v-else :size="18" />
+              Sound Effects
+            </label>
+            <input type="checkbox" class="toggle toggle-lg" :class="'bg-black'" :checked="!sfxMuted"
+              @change="sfxMuted = !sfxMuted" />
           </div>
           <div class="dropdown dropdown-bottom dropdown-end">
+            <label class="flex items-center gap-2 text-black">
+              <Palette size="18" />
+              Change Theme
+            </label>
             <div tabindex="0" role="button" class="btn m-1 w-35">
               Theme
               <ChevronDown :size="18" />
