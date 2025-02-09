@@ -24,6 +24,7 @@ let isSettingsOpen = ref(false);
 let selectedTheme = ref("dark");
 // Hint
 let hintUsed = ref(3);
+let coin = ref(600)
 
 const submitWord = () => {
   if (!gameManager.value.checkWord(guessedWord.value)) return;
@@ -40,6 +41,7 @@ const nextLevel = () => {
   // hintUsed.value = false;
   if (hintUsed.value < 3) {
     hintUsed.value++;
+    coin.value+=200
     console.log(`hint++ from next level: ${hintUsed.value}`);
   }
 };
@@ -183,7 +185,7 @@ const revealHintLetter = () => {
     const randomCell = unrevealedCells[Math.floor(Math.random() * unrevealedCells.length)];
     gameManager.value.revealCell(randomCell.row, randomCell.col);
     hintUsed.value--; // ลดจำนวน Hint ที่เหลือ
-
+    coin.value-=200
     console.log(`Hint used: ${hintUsed.value}`);
   }
 };
@@ -236,10 +238,10 @@ const revealHintLetter = () => {
       <audio ref="audioElement" src="sounds/background-music.mp3" loop autoplay></audio>
       <!-- Nav bar -->
       <div class="flex items-center w-full">
-        <button class="btn btn-square" @click="page = Page.Home">
+        <button class="btn btn-square" @click="page= Page.Home">
           <Home :size="18" />
         </button>
-        <div class="ml-auto">
+        <div class="flex-1 text-center">
           <p>
             {{ `Level ${gameManager.getCurrentLevel() + 1}` }}
           </p>
@@ -247,6 +249,10 @@ const revealHintLetter = () => {
             {{ formatTime(timeleft) }}
           </p>
         </div>
+        <div class="ml-auto flex items-center">
+    <p class="text-lg font-bold text-yellow-500">💰 {{ coin }}</p>
+  </div>
+         
         <div class="flex flex-col ml-auto">
           <button class="btn btn-square ml-auto" @click="isSettingsOpen = true">
             <Settings :size="18" />
@@ -425,7 +431,6 @@ const revealHintLetter = () => {
           </div>
         </div>
       </div>
-
     </div>
   </div>
 </template>
