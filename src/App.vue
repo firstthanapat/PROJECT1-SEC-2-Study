@@ -83,6 +83,7 @@ watch(volumeLevel, (newVolume) => {
   if (audioElement.value) {
     audioElement.value.volume = newVolume / 100
   }
+  updateSoundEffectsVolume(newVolume)
 })
 watch(page, (newPage) => {
   if (newPage === Page.Play) {
@@ -90,22 +91,22 @@ watch(page, (newPage) => {
   }
 })
 // sound effect
-const clickSound = () =>{
-  const sound = new Audio("/sounds/clicksound.wav")
-  sound.play()
+const updateSoundEffectsVolume = (newVolume) => {
+  soundEffects.forEach((sound) => {
+    sound.volume = newVolume / 100
+  })
 }
-const hintSound = () => {
-  const hint = new Audio("/sounds/hint.mp3")
-  hint.play()
+const soundEffects = []
+const createSound = (src) => {
+  const audio = new Audio(src)
+  audio.volume = volumeLevel.value / 100
+  soundEffects.push(audio) 
+  return audio
 }
-const shuffleSound = () => {
-  const shuffle = new Audio("/sounds/shuffle.mp3")
-  shuffle.play()
-}
-const nextSound = () => {
-  const next = new Audio("sounds/next.mp3")
-  next.play()
-}
+const clickSound = () => createSound("/sounds/clicksound.wav").play()
+const hintSound = () => createSound("/sounds/hint.mp3").play()
+const shuffleSound = () => createSound("/sounds/shuffle.mp3").play()
+const nextSound = () => createSound("/sounds/next.mp3").play()
 
 
 // theme
