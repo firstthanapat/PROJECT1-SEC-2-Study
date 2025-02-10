@@ -55,12 +55,11 @@ const removeCoin = () => {
   coin.value -= 200;
   console.log(`current coin: ${coin.value}`);
 };
+let interval;
 
 const nextLevel = () => {
-  clearInterval(interval);
-  gameManager.value.nextLevel();
   resetTime();
-  setInterval(updatetime, 1000);
+  gameManager.value.nextLevel();
   currentLevelWord.value = gameManager.value.shuffleWord();
   // hintUsed.value = false;
   addCoin();
@@ -77,15 +76,21 @@ const selectChar = (char) => {
   guessedWord.value += char;
 };
 
-//Timeleft
+// Timeleft
 const resetTime = () => {
+  if (typeof interval !== "undefined"){
+    clearInterval(interval);
+  }
   timeleft.value = 180;
+  interval = setInterval(updatetime, 1000);
 };
+
 const updatetime = () => {
   if (timeleft.value > 0) {
     timeleft.value--;
   }
 };
+
 const formatTime = (Totaltime) => {
   const minutes = Math.floor(Totaltime / 60);
   const Seconds = Totaltime % 60;
@@ -96,7 +101,6 @@ const formatTime = (Totaltime) => {
   )}`;
 };
 
-const interval = setInterval(updatetime, 1000);
 
 //Background music
 const bgmVolume = ref(100)
@@ -199,24 +203,36 @@ const revealHintLetter = () => {
     const randomCell = unrevealedCells[Math.floor(Math.random() * unrevealedCells.length)];
     gameManager.value.revealCell(randomCell.row, randomCell.col);
     removeCoin();
-    amountofusedhints.value+=1
+    amountofusedhints.value = amountofusedhints.value + 1
   }
 };
 
 // summary page function (need to update)
+let levelcheck = 0;
 const checklastlevel = () => {
-  if(gameManager.value.currentLevel === 0){
+  levelcheck = levelcheck + 1
+  if(levelcheck === 10){
     finalscore = finalscore-((amountofwrongguess*50)+(amountofusedhints*100))
     summary.value = true
   }
-  console.log(`test${gameManager.value.currentLevel}`)
-} 
+}
+// have bug
 const countwronguess = () => {
-  if(!gameManager.value.checkWord(guessedWord.value)){
-    amountofwrongguess.value+=1
+  if(gameManager.value.checkWord(guessedWord.value)){
+    return;
+  }else{
+    amountofwrongguess.value = amountofwrongguess.value + 1
   }
   console.log(amountofwrongguess.value)
 }
+
+// const countwronguess = () => {
+//   if(!gameManager.value.checkWord(guessedWord.value)){
+//     amountofwrongguess.value = amountofwrongguess.value + 1
+//   }
+//   console.log(amountofwrongguess.value)
+// }
+
 // const calculatescore = () => {
 //     finalscore = finalscore-((amountofwrongguess*50)+(amountofusedhints*100))
 // }
@@ -270,7 +286,7 @@ const countwronguess = () => {
       <audio ref="audioElement" src="sounds/background-music.mp3" loop autoplay></audio>
       <!-- Nav bar -->
       <div class="flex items-center w-full">
-        <button class="btn btn-square" @click="page= Page.Home">
+        <button class="btn btn-square" @click="page= Page.Home; resetTime();">
           <Home :size="18" />
         </button>
         <div class="flex-1 text-center">
