@@ -26,9 +26,8 @@ let timeleft = ref(180);
 let isSettingsOpen = ref(false);
 // theme
 let selectedTheme = ref("dark");
-// Hint
-let hintUsed = ref(3);
-let coin = ref(600)
+// starter coin (hint)
+let coin = ref(500)
 //summary
 let finalscore = ref(1000)
 let summary = ref(false)
@@ -47,6 +46,16 @@ const submitWord = () => {
   guessedWord.value = "";
 };
 
+const addCoin = () => {
+  coin.value += 150;
+  console.log(`current coin: ${coin.value}`);
+};
+
+const removeCoin = () => {
+  coin.value -= 200;
+  console.log(`current coin: ${coin.value}`);
+};
+
 const nextLevel = () => {
   clearInterval(interval);
   gameManager.value.nextLevel();
@@ -54,11 +63,7 @@ const nextLevel = () => {
   setInterval(updatetime, 1000);
   currentLevelWord.value = gameManager.value.shuffleWord();
   // hintUsed.value = false;
-  if (hintUsed.value < 3) {
-    hintUsed.value++;
-    coin.value+=200
-    console.log(`hint++ from next level: ${hintUsed.value}`);
-  }
+  addCoin();
 };
 
 //Shuffle
@@ -175,12 +180,6 @@ const setTheme = (theme) => {
 //   }
 // };
 
-// reset Hint Count
-const resetHint = () => {
-  hintUsed.value = 3;
-  console.log(`hint reset: ${hintUsed.value}`);
-};
-
 // Hint Function
 const revealHintLetter = () => {
   const game = gameManager.value.getCurrentGame();
@@ -199,10 +198,8 @@ const revealHintLetter = () => {
   if (unrevealedCells.length > 0) {
     const randomCell = unrevealedCells[Math.floor(Math.random() * unrevealedCells.length)];
     gameManager.value.revealCell(randomCell.row, randomCell.col);
-    hintUsed.value--; // ลดจำนวน Hint ที่เหลือ
-    coin.value-=200
+    removeCoin();
     amountofusedhints.value+=1
-    console.log(`Hint used: ${hintUsed.value}`);
   }
 };
 
@@ -406,12 +403,10 @@ const countwronguess = () => {
                 </div>
               </div>
             </div>
-            <button @click="revealHintLetter(); hintSound();" :disabled="hintUsed <= 0"
+            <button @click="revealHintLetter(); hintSound();" :disabled="coin < 200"
               class="ml-4 w-14 h-14 bg-yellow-400 text-white font-bold rounded-full flex items-center justify-center shadow-lg 
               hover:bg-yellow-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all">
-      💡     <span class="absolute text-xs bg-red-600 text-white w-5 h-5 rounded-full flex items-center justify-center -bottom-1 -right-1">
-                {{ hintUsed }}
-              </span>
+      💡     <span></span>
             </button>
           </div>
         </div>
@@ -472,10 +467,10 @@ const countwronguess = () => {
         <div class="bg-gray-800 p-10 rounded-xl shadow-lg w-[500px]">
           <h1 class="text-4xl font-bold mb-8">Time's Up!</h1>
           <div class="flex gap-6 justify-center">
-            <button @click="page = Page.Home;gameManager.resetGame(); resetHint(); " class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
+            <button @click="page = Page.Home;gameManager.resetGame();" class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
               Home
             </button>
-            <button @click="gameManager.resetGame(); resetTime(); resetHint();"  class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
+            <button @click="gameManager.resetGame(); resetTime();"  class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
               Try Again
             </button>
           </div>
