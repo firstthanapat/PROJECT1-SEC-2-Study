@@ -29,21 +29,24 @@ let selectedTheme = ref("dark");
 // starter coin (hint)
 let coin = ref(500)
 //summary
-let finalscore = ref(1000)
+let finalScores = ref(0)
+let roundScores = ref(0)
 let summary = ref(false)
-let amountofusedhints = ref(0)
-let amountofwrongguess = ref(0)
+let amountOfUsedHints  = ref(0)
+let amountOfWrongGuess = ref(0)
 
 const submitWord = () => {
   if (gameManager.value.checkWord(guessedWord.value)){
     alertmessage.value = "Correct!"
   }else{
     alertmessage.value = "Incorrect! Try again."
+    countWrongGuess();
   }
   setTimeout(() => {
     alertmessage.value = ""
   },2000)
   guessedWord.value = "";
+  checkLevel();
 };
 
 const addCoin = () => {
@@ -58,12 +61,13 @@ const removeCoin = () => {
 let interval;
 
 const nextLevel = () => {
+  addScore();
   resetTime();
   gameManager.value.nextLevel();
   currentLevelWord.value = gameManager.value.shuffleWord();
   // hintUsed.value = false;
   addCoin();
-  unlockNextLevel();
+  console.log(gameManager.value.currentLevel)
 };
 
 //Shuffle
@@ -220,39 +224,55 @@ const revealHintLetter = () => {
     const randomCell = unrevealedCells[Math.floor(Math.random() * unrevealedCells.length)];
     gameManager.value.revealCell(randomCell.row, randomCell.col);
     removeCoin();
-    amountofusedhints.value = amountofusedhints.value + 1
+    countOfUsedHints();
+    console.log(amountOfUsedHints.value)
   }
 };
 
-// summary page function (need to update)
-let levelcheck = 0;
-const checklastlevel = () => {
-  levelcheck = levelcheck + 1
-  if(levelcheck === 10){
-    finalscore = finalscore-((amountofwrongguess*50)+(amountofusedhints*100))
+// summary page function
+const checkLevel = () => {
+  if(gameManager.value.currentLevel === gameManager.value.levels.length - 1 && gameManager.value.isLevelComplete()){
+    addScore();
+    calculateScores();
+    summary.value = true
+  }
+  console.log(gameManager.value.currentLevel)
+}
+const handleHint = () => {
+  if(gameManager.value.currentLevel === gameManager.value.levels.length - 1 && gameManager.value.isLevelComplete()){
+    addScore();
+    calculateScores();
     summary.value = true
   }
 }
-// have bug
-const countwronguess = () => {
-  if(gameManager.value.checkWord(guessedWord.value)){
-    return;
-  }else{
-    amountofwrongguess.value = amountofwrongguess.value + 1
+ 
+const countWrongGuess = () => {
+  if(!gameManager.value.checkWord(guessedWord.value)){
+    amountOfWrongGuess.value = amountOfWrongGuess.value + 1
   }
-  console.log(amountofwrongguess.value)
 }
 
-// const countwronguess = () => {
-//   if(!gameManager.value.checkWord(guessedWord.value)){
-//     amountofwrongguess.value = amountofwrongguess.value + 1
-//   }
-//   console.log(amountofwrongguess.value)
-// }
+const countOfUsedHints = () => {
+  console.log(timeleft.value)
+  amountOfUsedHints .value = amountOfUsedHints .value + 1
+} 
 
-// const calculatescore = () => {
-//     finalscore = finalscore-((amountofwrongguess*50)+(amountofusedhints*100))
-// }
+const addScore = () => {
+  if(timeleft.value <=60){
+    roundScores.value = roundScores.value + 100
+  }
+  else if(timeleft.value <=120){
+    roundScores.value = roundScores.value + 150
+  }
+  else if(timeleft.value <=180){
+    roundScores.value = roundScores.value + 200
+  }
+  console.log(roundScores.value)
+}
+
+const calculateScores = () => {
+  finalScores.value = (roundScores.value + finalScores.value) - ((amountOfWrongGuess.value * 50)+(amountOfUsedHints.value * 100))
+}
 
 </script>
 
@@ -450,7 +470,7 @@ const countwronguess = () => {
                 </div>
               </div>
             </div>
-            <button @click="revealHintLetter(); hintSound();" :disabled="coin < 200"
+            <button @click="revealHintLetter(); hintSound();handleHint();" :disabled="coin < 200"
               class="ml-4 w-14 h-14 bg-yellow-400 text-white font-bold rounded-full flex items-center justify-center shadow-lg 
               hover:bg-yellow-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all">
       💡     <span></span>
@@ -490,7 +510,7 @@ const countwronguess = () => {
               placeholder="Enter a word"
               class="input w-70"
             />
-            <button @click="submitWord(); clickSound();countwronguess();" class="btn btn-info ml-4">
+            <button @click="submitWord(); clickSound();" class="btn btn-info ml-4">
               <SendHorizonal :size="18" />
               Check
             </button>
@@ -499,7 +519,7 @@ const countwronguess = () => {
 
         <div class="flex justify-center mt-15">
           <button
-            @click="nextLevel(); nextSound();checklastlevel();"
+            @click="nextLevel(); nextSound();"
             :class="`btn ${
               gameManager.isLevelComplete() ? 'btn-success' : 'btn-disabled'
             }`"
@@ -529,17 +549,17 @@ const countwronguess = () => {
           <h2 class="text-4xl font-bold text-green-600 mb-6">Congratulations!</h2>
           <p class="text-2xl text-green-500 mb-4">You completed all levels!</p>
           <div class="space-y-4">
-            <p class="text-xl text-green-500">Final Score: <span class="text-yellow-500 font-semibold">{{finalscore}}</span></p>
-            <p class="text-xl text-green-500">Hints Used: <span class="text-yellow-500 font-semibold">{{amountofusedhints}}</span></p>
-            <p class="text-xl text-green-500">Wrong Guesses: <span class="text-yellow-500 font-semibold">{{wrongguess}}</span>
+            <p class="text-xl text-green-500">Final Score: <span class="text-yellow-500 font-semibold">{{finalScores}}</span></p>
+            <p class="text-xl text-green-500">Hints Used: <span class="text-yellow-500 font-semibold">{{amountOfUsedHints}}</span></p>
+            <p class="text-xl text-green-500">Wrong Guesses: <span class="text-yellow-500 font-semibold">{{amountOfWrongGuess}}</span>
             </p>
           </div>
           <div class="flex justify-center gap-6 mt-8">
-            <button @click="page = Page.Home"
+            <button @click="page = Page.Home;gameManager.resetGame();summary = false"
               class="btn bg-gray-800 hover:bg-gray-900 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105">
               Home
             </button>
-            <button @click=""
+            <button @click="gameManager.resetGame();summary = false"
               class="btn bg-blue-700 hover:bg-blue-800 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105">
               Play Again
             </button>
