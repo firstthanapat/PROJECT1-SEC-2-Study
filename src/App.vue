@@ -336,34 +336,33 @@ const calculateScores = () => {
           </div>
         </div>
       </div>
-      <div v-if="OpenTutorial"
-     class="fixed inset-0 bg-gray-600 bg-opacity-75 flex justify-center items-center z-50" 
-     @click="OpenTutorial = false">
-  <div class="overflow-y-scroll h-4/5 p-16 rounded-lg shadow-xl max-w-3xl w-full relative" 
-       :data-theme="selectedTheme" 
-       @click.stop>
-    <div>
-      <h2 class="text-3xl font-bold text-center mb-6">How to Play</h2>
-      <button
-        class="absolute top-5 right-5 btn btn-sm btn-circle bg-gray-400 w-10 h-10" 
-        :data-theme="selectedTheme"
-        @click.stop="OpenTutorial = false"
-      >
-        <X :size="18" />
-      </button>
-    </div>
-
-    <div class="flex justify-end mt-6">
-      <button
-        class="btn btn-success flex items-center gap-2"
-        @click="page = Page.SelectLevel; OpenTutorial = false"
-      >
-        <Play :size="20" />
-        Play Now
-      </button>
-    </div>
-  </div>
-</div>
+      <!-- Tutorial -->
+      <div v-if="OpenTutorial" class="fixed inset-0 bg-gray-600 bg-opacity-75 flex justify-center items-center z-50"
+        @click="OpenTutorial = false">
+        <div class="overflow-y-scroll h-4/5 p-16 rounded-lg shadow-xl max-w-3xl w-full relative"
+          :data-theme="selectedTheme" @click.stop>
+          <div>
+            <h2 class="text-3xl font-bold text-center mb-6">How to Play</h2>
+            <button class="absolute top-5 right-5 btn btn-sm btn-circle bg-gray-400 w-10 h-10"
+              :data-theme="selectedTheme" @click.stop="OpenTutorial = false">
+              <X :size="18" />
+            </button>
+          </div>
+          <img src="/src/assets/images/howtoplay1.png" class="mb-6">
+          <p class="mb-6">When you start the game, you will be given randomly shuffled letters and need to arrange them
+            to form the correct word according to the answer grid. If you find it difficult to create a word from the
+            given letters, you can click the Shuffle button to rearrange the letters, which might help you spot a
+            possible word pattern more easily.</p>
+          <img src="/src/assets/images/howtoplay2.png" class="mb-6">
+          <p class="mb-6">If you're still stuck, you can use a Hint to get a clue. However, using a hint will cost you
+            in-game money, which you can earn by progressing through levels. As you advance, you will receive points and
+            money, which can be spent to buy hints for tougher levels.</p>
+          <img src="/src/assets/images/howtoplay3.png" class="mb-6">
+          <p class="mb-6">Each time you complete a level, you'll earn points and additional money, and you can replay
+            levels to improve your skills and accumulate rewards. Use both the shuffle and hints wisely to help you get
+            through levels and solve as many word puzzles as possible! 🚀</p>
+        </div>
+      </div>
     </div>
     <!-- Select Level Page -->
     <div
