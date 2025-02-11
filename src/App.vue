@@ -1,5 +1,5 @@
 <script setup>
-import { ref ,watch} from "vue";
+import { ref, watch } from "vue";
 import { Page } from "./consts";
 import { GameManager } from "./utils/game-mananger";
 import {
@@ -16,35 +16,38 @@ import {
   Music3Icon,
   Palette,
   Blocks,
+  Trash2,
 } from "lucide-vue-next";
 
 let page = ref(Page.Home);
 let guessedWord = ref("");
-let alertmessage = ref("")
+let alertmessage = ref("");
 let gameManager = ref(new GameManager());
 let timeleft = ref(180);
 let isSettingsOpen = ref(false);
 // theme
 let selectedTheme = ref("dark");
 // starter coin (hint)
-let coin = ref(500)
+let coin = ref(500);
 //summary
-let finalScores = ref(0)
-let roundScores = ref(0)
-let summary = ref(false)
-let amountOfUsedHints  = ref(0)
-let amountOfWrongGuess = ref(0)
+let finalScores = ref(0);
+let roundScores = ref(0);
+let summary = ref(false);
+let amountOfUsedHints = ref(0);
+let amountOfWrongGuess = ref(0);
+//tutorial
+let OpenTutorial = ref(false)
 
 const submitWord = () => {
-  if (gameManager.value.checkWord(guessedWord.value)){
-    alertmessage.value = "Correct!"
-  }else{
-    alertmessage.value = "Incorrect! Try again."
+  if (gameManager.value.checkWord(guessedWord.value)) {
+    alertmessage.value = "Correct!";
+  } else {
+    alertmessage.value = "Incorrect! Try again.";
     countWrongGuess();
   }
   setTimeout(() => {
-    alertmessage.value = ""
-  },2000)
+    alertmessage.value = "";
+  }, 2000);
   guessedWord.value = "";
   checkLevel();
 };
@@ -67,8 +70,12 @@ const nextLevel = () => {
   currentLevelWord.value = gameManager.value.shuffleWord();
   // hintUsed.value = false;
   addCoin();
-  console.log(gameManager.value.currentLevel)
+  console.log(gameManager.value.currentLevel);
   unlockNextLevel();
+};
+
+const cleanWord = () => {
+  guessedWord.value = "";
 };
 
 //Shuffle
@@ -84,7 +91,7 @@ const selectChar = (char) => {
 
 // Timeleft
 const resetTime = () => {
-  if (typeof interval !== "undefined"){
+  if (typeof interval !== "undefined") {
     clearInterval(interval);
   }
   timeleft.value = 180;
@@ -106,56 +113,55 @@ const formatTime = (Totaltime) => {
   )}`;
 };
 
-
 //Background music
-const bgmVolume = ref(100)
-const audioElement = ref(null)
+const bgmVolume = ref(100);
+const audioElement = ref(null);
 watch(bgmVolume, (newVolume) => {
   if (audioElement.value) {
-    audioElement.value.volume = newVolume / 100
+    audioElement.value.volume = newVolume / 100;
   }
-})
+});
 watch(page, (newPage) => {
   if (newPage === Page.Play) {
-    bgmVolume.value = 100
+    bgmVolume.value = 100;
   }
-})
+});
 // sound effect
-const sfxMuted = ref(false)
+const sfxMuted = ref(false);
 watch(sfxMuted, (isMuted) => {
   soundEffects.forEach((sound) => {
-    sound.muted = isMuted
-  })
-})
-const soundEffects = []
+    sound.muted = isMuted;
+  });
+});
+const soundEffects = [];
 const createSound = (src) => {
-  const audio = new Audio(src)
-  audio.muted = sfxMuted.value
-  soundEffects.push(audio) 
-  return audio
-}
-const clickSound = () => createSound("/sounds/clicksound.wav").play()
-const hintSound = () => createSound("/sounds/hint.mp3").play()
-const shuffleSound = () => createSound("/sounds/shuffle.mp3").play()
-const nextSound = () => createSound("/sounds/next.mp3").play()
+  const audio = new Audio(src);
+  audio.muted = sfxMuted.value;
+  soundEffects.push(audio);
+  return audio;
+};
+const clickSound = () => createSound("/sounds/clicksound.wav").play();
+const hintSound = () => createSound("/sounds/hint.mp3").play();
+const shuffleSound = () => createSound("/sounds/shuffle.mp3").play();
+const nextSound = () => createSound("/sounds/next.mp3").play();
 
 //select level page
-const unlockedLevels = ref([1])
-const totalLevels = 10
+const unlockedLevels = ref([1]);
+const totalLevels = 10;
 const goToLevel = (level) => {
   if (unlockedLevels.value.includes(level)) {
-    gameManager.value.currentLevel = level -1 
-    gameManager.value.initializeRevealedCells()
-    page.value = Page.Play
+    gameManager.value.currentLevel = level - 1;
+    gameManager.value.initializeRevealedCells();
+    page.value = Page.Play;
   }
-}
+};
 const unlockNextLevel = () => {
   const nextLevel = gameManager.value.getCurrentLevel() + 1;
   if (!unlockedLevels.value.includes(nextLevel) && nextLevel <= totalLevels) {
-    unlockedLevels.value.push(nextLevel)
+    unlockedLevels.value.push(nextLevel);
   }
-  console.log(`unlocklevesarry${unlockedLevels.value}`)
-}
+  console.log(`unlocklevesarry${unlockedLevels.value}`);
+};
 
 // theme
 const colors = [
@@ -192,10 +198,10 @@ const setTheme = (theme) => {
 
 //   if (hiddenCells.length > 0) {
 //     const randomCell = hiddenCells[Math.floor(Math.random() * hiddenCells.length)];
-    
+
 //     // ตรวจสอบก่อนเรียก revealCell
 //     if (
-//       currentGame.revealedCells[randomCell.rowIndex] && 
+//       currentGame.revealedCells[randomCell.rowIndex] &&
 //       currentGame.revealedCells[randomCell.rowIndex][randomCell.cellIndex] !== undefined
 //     ) {
 //       gameManager.value.revealCell(randomCell.rowIndex, randomCell.cellIndex);
@@ -222,7 +228,8 @@ const revealHintLetter = () => {
 
   // ถ้ามีตัวอักษรที่ยังไม่ถูกเปิด ให้สุ่ม 1 ตัวอักษรขึ้นมา
   if (unrevealedCells.length > 0) {
-    const randomCell = unrevealedCells[Math.floor(Math.random() * unrevealedCells.length)];
+    const randomCell =
+      unrevealedCells[Math.floor(Math.random() * unrevealedCells.length)];
     gameManager.value.revealCell(randomCell.row, randomCell.col);
     removeCoin();
     countOfUsedHints();
@@ -231,53 +238,59 @@ const revealHintLetter = () => {
 
 // summary page function
 const checkLevel = () => {
-  if(gameManager.value.currentLevel === gameManager.value.levels.length - 1 && gameManager.value.isLevelComplete()){
+  if (
+    gameManager.value.currentLevel === gameManager.value.levels.length - 1 &&
+    gameManager.value.isLevelComplete()
+  ) {
     addScore();
     calculateScores();
-    summary.value = true
+    summary.value = true;
   }
-}
+};
 const handleHint = () => {
-  if(gameManager.value.currentLevel === gameManager.value.levels.length - 1 && gameManager.value.isLevelComplete()){
+  if (
+    gameManager.value.currentLevel === gameManager.value.levels.length - 1 &&
+    gameManager.value.isLevelComplete()
+  ) {
     addScore();
     calculateScores();
-    summary.value = true
+    summary.value = true;
   }
-}
+};
 const countWrongGuess = () => {
-  if(!gameManager.value.checkWord(guessedWord.value)){
-    amountOfWrongGuess.value = amountOfWrongGuess.value + 1
-    console.log(`amountOfwronghits=${amountOfWrongGuess.value}`)
+  if (!gameManager.value.checkWord(guessedWord.value)) {
+    amountOfWrongGuess.value = amountOfWrongGuess.value + 1;
+    console.log(`amountOfwronghits=${amountOfWrongGuess.value}`);
   }
-}
+};
 const countOfUsedHints = () => {
-  amountOfUsedHints.value = amountOfUsedHints.value + 1
-  console.log(`amountOfUsedHints=${amountOfUsedHints.value}`)
-  console.log('Current Level:', gameManager.value.currentLevel);
-  console.log('Unlocked Levels length:', unlockedLevels.value.length);
-  console.log('Unlocked Levels: value', unlockedLevels.value);
-} 
+  amountOfUsedHints.value = amountOfUsedHints.value + 1;
+  console.log(`amountOfUsedHints=${amountOfUsedHints.value}`);
+  console.log("Current Level:", gameManager.value.currentLevel);
+  console.log("Unlocked Levels length:", unlockedLevels.value.length);
+  console.log("Unlocked Levels: value", unlockedLevels.value);
+};
 const addScore = () => {
-  console.log('Current Level:', gameManager.value.currentLevel);
-  console.log('Unlocked Levels:', unlockedLevels.value.length);
-    if(gameManager.value.currentLevel + 1 == unlockedLevels.value.length){
-      if(timeleft.value <=60){
-    roundScores.value = roundScores.value + 100
-  }
-    else if(timeleft.value <=120){
-    roundScores.value = roundScores.value + 150
-  }
-    else if(timeleft.value <=180){
-    roundScores.value = roundScores.value + 200
-  }
-  console.log(`plusscore+=${roundScores.value}`)
+  console.log("Current Level:", gameManager.value.currentLevel);
+  console.log("Unlocked Levels:", unlockedLevels.value.length);
+  if (gameManager.value.currentLevel + 1 == unlockedLevels.value.length) {
+    if (timeleft.value <= 60) {
+      roundScores.value = roundScores.value + 100;
+    } else if (timeleft.value <= 120) {
+      roundScores.value = roundScores.value + 150;
+    } else if (timeleft.value <= 180) {
+      roundScores.value = roundScores.value + 200;
     }
+    console.log(`plusscore+=${roundScores.value}`);
   }
+};
 const calculateScores = () => {
-  finalScores.value = (roundScores.value + finalScores.value) - ((amountOfWrongGuess.value * 50)+(amountOfUsedHints.value * 100))
-  console.log(`calculateScores=${calculateScores}`)
-}
-
+  finalScores.value =
+    roundScores.value +
+    finalScores.value -
+    (amountOfWrongGuess.value * 50 + amountOfUsedHints.value * 100);
+  console.log(`calculateScores=${calculateScores}`);
+};
 </script>
 
 <template>
@@ -310,8 +323,12 @@ const calculateScores = () => {
               <Play :size="18" />
               Play
             </button>
-            <button class="btn btn-info"
-              @click="clickSound();"
+            <button
+              class="btn btn-info"
+              @click="
+                clickSound();
+                OpenTutorial = true
+              "
             >
               <Book :size="18" />
               Tutorial
@@ -319,29 +336,78 @@ const calculateScores = () => {
           </div>
         </div>
       </div>
-    </div>
-    <!-- Select Level Page -->
-    <div class="h-screen flex flex-col justify-center items-center" v-if="page === Page.SelectLevel">
-    <h1 class="text-3xl font-bold mb-4">Select Level</h1>
-    <div class="grid grid-cols-5 gap-4">
-      <button v-for="level in totalLevels" :key="level" @click="goToLevel(level)" :class="[
-        'w-16 h-16 text-xl font-bold rounded-lg transition-all',
-        unlockedLevels.includes(level) ? 'bg-green-500 text-white' : 'bg-gray-500 text-gray-300 cursor-not-allowed'
-      ]">
-        {{ level }}
+      <div v-if="OpenTutorial"
+     class="fixed inset-0 bg-gray-600 bg-opacity-75 flex justify-center items-center z-50" 
+     @click="OpenTutorial = false">
+  <div class="overflow-y-scroll h-4/5 p-16 rounded-lg shadow-xl max-w-3xl w-full relative" 
+       :data-theme="selectedTheme" 
+       @click.stop>
+    <div>
+      <h2 class="text-3xl font-bold text-center mb-6">How to Play</h2>
+      <button
+        class="absolute top-5 right-5 btn btn-sm btn-circle bg-gray-400 w-10 h-10" 
+        :data-theme="selectedTheme"
+        @click.stop="OpenTutorial = false"
+      >
+        <X :size="18" />
       </button>
     </div>
-    <button class="mt-6 btn btn-secondary" @click="page = Page.Home">
-      Back to Home
-    </button>
+
+    <div class="flex justify-end mt-6">
+      <button
+        class="btn btn-success flex items-center gap-2"
+        @click="page = Page.SelectLevel; OpenTutorial = false"
+      >
+        <Play :size="20" />
+        Play Now
+      </button>
+    </div>
   </div>
+</div>
+    </div>
+    <!-- Select Level Page -->
+    <div
+      class="h-screen flex flex-col justify-center items-center"
+      v-if="page === Page.SelectLevel"
+    >
+      <h1 class="text-3xl font-bold mb-4">Select Level</h1>
+      <div class="grid grid-cols-5 gap-4">
+        <button
+          v-for="level in totalLevels"
+          :key="level"
+          @click="goToLevel(level)"
+          :class="[
+            'w-16 h-16 text-xl font-bold rounded-lg transition-all',
+            unlockedLevels.includes(level)
+              ? 'bg-green-500 text-white'
+              : 'bg-gray-500 text-gray-300 cursor-not-allowed',
+          ]"
+        >
+          {{ level }}
+        </button>
+      </div>
+      <button class="mt-6 btn btn-secondary" @click="page = Page.Home">
+        Back to Home
+      </button>
+    </div>
     <!-- Game Page -->
     <div class="h-screen p-4" v-if="page === Page.Play">
       <!-- Background Music -->
-      <audio ref="audioElement" src="sounds/background-music.mp3" loop autoplay></audio>
+      <audio
+        ref="audioElement"
+        src="sounds/background-music.mp3"
+        loop
+        autoplay
+      ></audio>
       <!-- Nav bar -->
       <div class="flex items-center w-full">
-        <button class="btn btn-square" @click="page= Page.SelectLevel; resetTime();">
+        <button
+          class="btn btn-square"
+          @click="
+            page = Page.SelectLevel;
+            resetTime();
+          "
+        >
           <Blocks :size="18" />
         </button>
         <div class="flex-1 text-center">
@@ -353,9 +419,9 @@ const calculateScores = () => {
           </p>
         </div>
         <div class="ml-auto flex items-center">
-    <p class="text-lg font-bold text-yellow-500">💰 {{ coin }}</p>
-  </div>
-         
+          <p class="text-lg font-bold text-yellow-500">💰 {{ coin }}</p>
+        </div>
+
         <div class="flex flex-col ml-auto">
           <button class="btn btn-square ml-auto" @click="isSettingsOpen = true">
             <Settings :size="18" />
@@ -375,7 +441,7 @@ const calculateScores = () => {
           >
             <X :size="18" />
           </button>
-          <h2 class="text-xl font-bold mb-4 text-black">Settings</h2>
+          <h2 class="text-xl font-bold mb-10 text-black">Settings</h2>
           <!-- Volume Control -->
           <div class="mt-4">
             <label class="text-black flex items-center gap-2">
@@ -383,7 +449,13 @@ const calculateScores = () => {
               <Music3Icon v-else :size="18" />
               Background Music
             </label>
-            <input type="range" min="0" max="100" v-model="bgmVolume" class="range range-primary w-full mt-2" />
+            <input
+              type="range"
+              min="0"
+              max="100"
+              v-model="bgmVolume"
+              class="range range-primary w-full mt-2"
+            />
             <div class="flex justify-between text-xs text-gray-500 mt-1">
               <span>0%</span>
               <span>{{ bgmVolume }}%</span>
@@ -391,17 +463,22 @@ const calculateScores = () => {
             </div>
           </div>
           <!-- Sound Effect Toggle Button -->
-          <div class="mt-4">
-            <label class="text-black flex items-center gap-2">
+          <div class="mt-6">
+            <label class="text-black flex items-center gap-2 mb-2">
               <Volume2 v-if="!sfxMuted" :size="18" />
               <VolumeOffIcon v-else :size="18" />
               Sound Effects
             </label>
-            <input type="checkbox" class="toggle toggle-lg" :class="'bg-black'" :checked="!sfxMuted"
-              @change="sfxMuted = !sfxMuted" />
+            <input
+              type="checkbox"
+              class="toggle toggle-lg"
+              :class="'bg-black'"
+              :checked="!sfxMuted"
+              @change="sfxMuted = !sfxMuted"
+            />
           </div>
-          <div class="dropdown dropdown-bottom dropdown-end">
-            <label class="flex items-center gap-2 text-black">
+          <div class="dropdown dropdown-bottom dropdown-end mt-6">
+            <label class="flex items-center gap-2 text-black mb-2">
               <Palette :size="18" />
               Change Theme
             </label>
@@ -474,11 +551,6 @@ const calculateScores = () => {
                 </div>
               </div>
             </div>
-            <button @click="revealHintLetter(); hintSound();handleHint();" :disabled="coin < 200"
-              class="ml-4 w-14 h-14 bg-yellow-400 text-white font-bold rounded-full flex items-center justify-center shadow-lg 
-              hover:bg-yellow-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all">
-      💡     <span></span>
-            </button>
           </div>
         </div>
 
@@ -487,13 +559,16 @@ const calculateScores = () => {
           <div class="flex mb-4">
             <div class="mr-20">
               <button
-                @click="shuffleCurrentWord(); shuffleSound();"
+                @click="
+                  shuffleCurrentWord();
+                  shuffleSound();
+                "
                 class="px-4 py-2 bg-green-500 text-white cursor-pointer rounded-full bg-transparent border border-2 border-gray"
               >
                 <Shuffle :data-theme="selectedTheme"></Shuffle>
               </button>
             </div>
-            <ul class="flex gap-3 flex-wrap justify-center mr-40">
+            <ul class="flex gap-3 flex-wrap justify-center mr-20">
               <li
                 v-for="(char, index) in currentLevelWord"
                 :key="index"
@@ -503,27 +578,63 @@ const calculateScores = () => {
                 {{ char }}
               </li>
             </ul>
+            <button
+              @click="
+                revealHintLetter();
+                hintSound();
+                handleHint();
+              "
+              :disabled="coin < 200"
+              class="w-14 h-14 bg-yellow-400 text-white font-bold rounded-full flex items-center justify-center shadow-lg hover:bg-yellow-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all"
+            >
+              💡 <span></span>
+            </button>
           </div>
-          <div :class="{'text-yellow-500': alertmessage === 'Correct!', 'text-red-600': alertmessage === 'incorrect'}" class="text-center text-red-600 font-semibold text-xl mt-4">
-            {{alertmessage}}
+          <div
+            :class="{
+              'text-yellow-500': alertmessage === 'Correct!',
+              'text-red-600': alertmessage === 'incorrect',
+            }"
+            class="text-center text-red-600 font-semibold text-xl mt-4 min-w-[30px] min-h-[30px]"
+          >
+            {{ alertmessage }}
           </div>
-          <div class="flex items-center justify-center w-full mt-10">
+          <div class="flex items-center justify-center w-full mt-10 ml-40">
             <input
               v-model="guessedWord"
               @keyup.enter="submitWord"
               placeholder="Enter a word"
               class="input w-70"
             />
-            <button @click="submitWord(); clickSound();" class="btn btn-info ml-4">
+            <button
+              @click="
+                submitWord();
+                clickSound();
+              "
+              class="btn btn-info ml-4"
+            >
               <SendHorizonal :size="18" />
               Check
+            </button>
+            <button
+              @click="
+                cleanWord();
+                clickSound();
+              "
+              class="btn btn-error ml-4"
+            >
+              <Trash2 :size="18" />
+              Clear
             </button>
           </div>
         </div>
 
         <div class="flex justify-center mt-15">
           <button
-            @click="nextLevel(); nextSound();"
+            @click="
+              nextLevel();
+              nextSound();
+            "
             :class="`btn ${
               gameManager.isLevelComplete() ? 'btn-success' : 'btn-disabled'
             }`"
@@ -533,38 +644,84 @@ const calculateScores = () => {
           </button>
         </div>
       </div>
-      <div v-if="timeleft === 0"
-        class="fixed inset-0 flex items-center justify-center bg-black/70 text-white text-center">
+      <div
+        v-if="timeleft === 0"
+        class="fixed inset-0 flex items-center justify-center bg-black/70 text-white text-center"
+      >
         <div class="bg-gray-800 p-10 rounded-xl shadow-lg w-[500px]">
           <h1 class="text-4xl font-bold mb-8">Time's Up!</h1>
           <div class="flex gap-6 justify-center">
-            <button @click="page = Page.Home;gameManager.resetGame();" class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
+            <button
+              @click="
+                page = Page.Home;
+                gameManager.resetGame();
+              "
+              class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out"
+            >
               Home
             </button>
-            <button @click="gameManager.resetGame(); resetTime();"  class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out">
+            <button
+              @click="
+                gameManager.resetGame();
+                resetTime();
+              "
+              class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out"
+            >
               Try Again
             </button>
           </div>
         </div>
       </div>
-       <!-- summary page -->
-       <div v-if="summary === true"  class="fixed inset-0 bg-black/50 flex justify-center items-center">
-        <div class="bg-white p-12 rounded-lg shadow-xl w-[500px] text-center space-y-6">
-          <h2 class="text-4xl font-bold text-green-600 mb-6">Congratulations!</h2>
+      <!-- summary page -->
+      <div
+        v-if="summary === true"
+        class="fixed inset-0 bg-black/50 flex justify-center items-center"
+      >
+        <div
+          class="bg-white p-12 rounded-lg shadow-xl w-[500px] text-center space-y-6"
+        >
+          <h2 class="text-4xl font-bold text-green-600 mb-6">
+            Congratulations!
+          </h2>
           <p class="text-2xl text-green-500 mb-4">You completed all levels!</p>
           <div class="space-y-4">
-            <p class="text-xl text-green-500">Final Score: <span class="text-yellow-500 font-semibold">{{finalScores}}</span></p>
-            <p class="text-xl text-green-500">Hints Used: <span class="text-yellow-500 font-semibold">{{amountOfUsedHints}}</span></p>
-            <p class="text-xl text-green-500">Wrong Guesses: <span class="text-yellow-500 font-semibold">{{amountOfWrongGuess}}</span>
+            <p class="text-xl text-green-500">
+              Final Score:
+              <span class="text-yellow-500 font-semibold">{{
+                finalScores
+              }}</span>
+            </p>
+            <p class="text-xl text-green-500">
+              Hints Used:
+              <span class="text-yellow-500 font-semibold">{{
+                amountOfUsedHints
+              }}</span>
+            </p>
+            <p class="text-xl text-green-500">
+              Wrong Guesses:
+              <span class="text-yellow-500 font-semibold">{{
+                amountOfWrongGuess
+              }}</span>
             </p>
           </div>
           <div class="flex justify-center gap-6 mt-8">
-            <button @click="page = Page.Home;gameManager.resetGame();summary = false"
-              class="btn bg-gray-800 hover:bg-gray-900 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105">
+            <button
+              @click="
+                page = Page.Home;
+                gameManager.resetGame();
+                summary = false;
+              "
+              class="btn bg-gray-800 hover:bg-gray-900 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
+            >
               Home
             </button>
-            <button @click="gameManager.resetGame();summary = false"
-              class="btn bg-blue-700 hover:bg-blue-800 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105">
+            <button
+              @click="
+                gameManager.resetGame();
+                summary = false;
+              "
+              class="btn bg-blue-700 hover:bg-blue-800 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
+            >
               Play Again
             </button>
           </div>
@@ -574,6 +731,4 @@ const calculateScores = () => {
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -1,4 +1,5 @@
 export const Page = {
     Home: "Home",
-    Play: "Play"
+    Play: "Play",
+    Tutorial: "Tutorial"
 }
