@@ -5,7 +5,6 @@ import { GameManager } from "./utils/game-mananger";
 import {
   Play,
   Book,
-  Home,
   Settings,
   SendHorizonal,
   X,
@@ -16,6 +15,7 @@ import {
   Music4Icon,
   Music3Icon,
   Palette,
+  Blocks,
 } from "lucide-vue-next";
 
 let page = ref(Page.Home);
@@ -63,6 +63,7 @@ const nextLevel = () => {
   currentLevelWord.value = gameManager.value.shuffleWord();
   // hintUsed.value = false;
   addCoin();
+  unlockNextLevel();
 };
 
 //Shuffle
@@ -134,6 +135,22 @@ const hintSound = () => createSound("/sounds/hint.mp3").play()
 const shuffleSound = () => createSound("/sounds/shuffle.mp3").play()
 const nextSound = () => createSound("/sounds/next.mp3").play()
 
+//select level page
+const unlockedLevels = ref([1])
+const totalLevels = 10
+const goToLevel = (level) => {
+  if (unlockedLevels.value.includes(level)) {
+    gameManager.value.getCurrentLevel(level - 1)
+    gameManager.value.initializeRevealedCells()
+    page.value = Page.Play
+  }
+}
+const unlockNextLevel = () => {
+  const nextLevel = gameManager.value.getCurrentLevel() + 1;
+  if (!unlockedLevels.value.includes(nextLevel) && nextLevel <= totalLevels) {
+    unlockedLevels.value.push(nextLevel)
+  }
+}
 
 // theme
 const colors = [
@@ -263,7 +280,7 @@ const countwronguess = () => {
               @click="
                 resetTime();
                 clickSound();
-                page = Page.Play;
+                page = Page.SelectLevel;
               "
             >
               <Play :size="18" />
@@ -279,15 +296,29 @@ const countwronguess = () => {
         </div>
       </div>
     </div>
-
+    <!-- Select Level Page -->
+    <div class="h-screen flex flex-col justify-center items-center" v-if="page === Page.SelectLevel">
+    <h1 class="text-3xl font-bold mb-4">Select Level</h1>
+    <div class="grid grid-cols-5 gap-4">
+      <button v-for="level in totalLevels" :key="level" @click="goToLevel(level)" :class="[
+        'w-16 h-16 text-xl font-bold rounded-lg transition-all',
+        unlockedLevels.includes(level) ? 'bg-green-500 text-white' : 'bg-gray-500 text-gray-300 cursor-not-allowed'
+      ]">
+        {{ level }}
+      </button>
+    </div>
+    <button class="mt-6 btn btn-secondary" @click="page = Page.Home">
+      Back to Home
+    </button>
+  </div>
     <!-- Game Page -->
     <div class="h-screen p-4" v-if="page === Page.Play">
       <!-- Background Music -->
       <audio ref="audioElement" src="sounds/background-music.mp3" loop autoplay></audio>
       <!-- Nav bar -->
       <div class="flex items-center w-full">
-        <button class="btn btn-square" @click="page= Page.Home; resetTime();">
-          <Home :size="18" />
+        <button class="btn btn-square" @click="page= Page.SelectLevel; resetTime();">
+          <Blocks :size="18" />
         </button>
         <div class="flex-1 text-center">
           <p>
@@ -347,7 +378,7 @@ const countwronguess = () => {
           </div>
           <div class="dropdown dropdown-bottom dropdown-end">
             <label class="flex items-center gap-2 text-black">
-              <Palette size="18" />
+              <Palette :size="18" />
               Change Theme
             </label>
             <div tabindex="0" role="button" class="btn m-1 w-35">
