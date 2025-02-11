@@ -21,9 +21,9 @@ import {
 
 let page = ref(Page.Home);
 let guessedWord = ref("");
-let alertmessage = ref("");
+let alertMessage = ref("");
 let gameManager = ref(new GameManager());
-let timeleft = ref(180);
+let timeLeft = ref(180);
 let isSettingsOpen = ref(false);
 // theme
 let selectedTheme = ref("dark");
@@ -40,13 +40,13 @@ let OpenTutorial = ref(false)
 
 const submitWord = () => {
   if (gameManager.value.checkWord(guessedWord.value)) {
-    alertmessage.value = "Correct!";
+    alertMessage.value = "Correct!";
   } else {
-    alertmessage.value = "Incorrect! Try again.";
+    alertMessage.value = "Incorrect! Try again.";
     countWrongGuess();
   }
   setTimeout(() => {
-    alertmessage.value = "";
+    alertMessage.value = "";
   }, 2000);
   guessedWord.value = "";
   checkLevel();
@@ -94,19 +94,19 @@ const resetTime = () => {
   if (typeof interval !== "undefined") {
     clearInterval(interval);
   }
-  timeleft.value = 180;
-  interval = setInterval(updatetime, 1000);
+  timeLeft.value = 180;
+  interval = setInterval(updateTime, 1000);
 };
 
-const updatetime = () => {
-  if (timeleft.value > 0) {
-    timeleft.value--;
+const updateTime = () => {
+  if (timeLeft.value > 0) {
+    timeLeft.value--;
   }
 };
 
-const formatTime = (Totaltime) => {
-  const minutes = Math.floor(Totaltime / 60);
-  const Seconds = Totaltime % 60;
+const formatTime = (totalTime) => {
+  const minutes = Math.floor(totalTime / 60);
+  const Seconds = totalTime % 60;
   return `${minutes.toString().padStart(2, "0")}:${Seconds.toString().padStart(
     2,
     "0"
@@ -274,11 +274,11 @@ const addScore = () => {
   console.log("Current Level:", gameManager.value.currentLevel);
   console.log("Unlocked Levels:", unlockedLevels.value.length);
   if (gameManager.value.currentLevel + 1 == unlockedLevels.value.length) {
-    if (timeleft.value <= 60) {
+    if (timeLeft.value <= 60) {
       roundScores.value = roundScores.value + 100;
-    } else if (timeleft.value <= 120) {
+    } else if (timeLeft.value <= 120) {
       roundScores.value = roundScores.value + 150;
-    } else if (timeleft.value <= 180) {
+    } else if (timeLeft.value <= 180) {
       roundScores.value = roundScores.value + 200;
     }
     console.log(`plusscore+=${roundScores.value}`);
@@ -414,7 +414,7 @@ const calculateScores = () => {
             {{ `Level ${gameManager.getCurrentLevel() + 1}` }}
           </p>
           <p>
-            {{ formatTime(timeleft) }}
+            {{ formatTime(timeLeft) }}
           </p>
         </div>
         <div class="ml-auto flex items-center">
@@ -591,12 +591,12 @@ const calculateScores = () => {
           </div>
           <div
             :class="{
-              'text-yellow-500': alertmessage === 'Correct!',
-              'text-red-600': alertmessage === 'incorrect',
+              'text-yellow-500': alertMessage === 'Correct!',
+              'text-red-600': alertMessage === 'incorrect',
             }"
             class="text-center text-red-600 font-semibold text-xl mt-4 min-w-[30px] min-h-[30px]"
           >
-            {{ alertmessage }}
+            {{ alertMessage }}
           </div>
           <div class="flex items-center justify-center w-full mt-10 ml-40">
             <input
@@ -644,7 +644,7 @@ const calculateScores = () => {
         </div>
       </div>
       <div
-        v-if="timeleft === 0"
+        v-if="timeLeft === 0"
         class="fixed inset-0 flex items-center justify-center bg-black/70 text-white text-center"
       >
         <div class="bg-gray-800 p-10 rounded-xl shadow-lg w-[500px]">

@@ -1,52 +1,41 @@
-## Table of contents
-- คำอธิบาย
-- รายชื่อสมาชิก
-- Week 1
-- Week 2
+# PROJECT1-SEC-2-Study
 
-# คำอธิบาย
-```
-เกมไขปริศนาเรียงคำศัพท์มีตารางที่ประกอบด้วยช่องสำหรับคำศัพท์แนวตั้งและแนวนอน (คล้ายปริศนาอักษรไขว้) โดยด้านล่างของหน้าจอจะมีตัวอักษรสุ่มเรียงกันให้ผู้เล่นจัดคำ
-โดย
-```
-> วิธีการเล่น
+## รายชื่อสมาชิก
+
+| รหัสนักศึกษา  | ชื่อ-นามสกุล               | GitHub Username | สัดส่วนการทำงาน |
+|----------------|----------------------------|-----------------|------------------|
+| 66130500074    | Ratchapon Klinprathum      | rk-v7           | 20%              |
+| 66130500078    | Witchapon Kangwanpanitch    | KarnZige        | 20%              |
+| 66130500090    | Kandil Reemtohsun           | ONESHOEz        | 20%              |
+| 66130500098    | Thanawat Cauynukul          | Kan             | 20%              |
+| 66130500103    | Thanapat Khumpiboon         | firstthanapat   | 20%              |
+
+# การแบ่งงาน
+
+- 074 - Business login (check win, draw word table), game manager
+- 078 - Hint function
+- 090 - Music, sound effect, setting
+- 098 - UX/UI, responsive, shuffles, characterList tutorial, Theme
+- 103 - Tutorial page, summary function, summary page, time expires result page, alert message
+
+# รายละเอียด Project
+
+## Study Words
+Project นี้ เป็นเกมแนวจัดเรียงคำ (Word Puzzle) โดยผู้เล่นต้องใช้ทักษะการจัดเรียงตัวอักษรเพื่อสร้างคำที่ถูกต้องจากตัวอักษรที่ถูกสุ่มมา มีฟีเจอร์เสริมอย่างการสับเปลี่ยนตัวอักษร (Shuffle) และการใช้คำใบ้ (Hint) ที่ช่วยให้ผู้เล่นสามารถแก้ปริศนาได้ง่ายขึ้น โดยมีการสะสมคะแนนและเงินในเกมเพื่อใช้ในการซื้อคำใบ้ในระดับที่ยากขึ้น เกมนี้เหมาะสำหรับผู้ที่ชอบท้าทายตัวเองในการแก้ปริศนาคำศัพท์และพัฒนาทักษะทางภาษา.
+
+# วิธีการเล่น
 * ผู้เล่นจะกดเลือกและเรียงตัวอักษรจากด้านล่างเพื่อสร้างคำศัพท์
 * เมื่อคิดว่าคำที่สร้างถูกต้อง ให้กดปุ่ม "CHECK" เพื่อตรวจสอบ
 * หากคำที่เรียงถูกต้อง คำศัพท์จะถูกเติมลงในตารางด้านบนในตำแหน่งที่เหมาะ
-โดยฟีเจอร์จะมีดังนี้
-ตารางคำศัพท์ (Word Grid)
-* ตารางแนวตั้งและแนวนอนให้เติมคำศัพท์ตามโจทย์
-ตัวอักษรสุ่ม (Random Letter Bank)
-* ตัวอักษรสุ่มด้านล่างให้เลือกและเรียงคำ
-ตรวจสอบคำตอบ (Answer Check)
-* ปุ่ม "CHECK" เพื่อตรวจสอบว่าคำที่เรียงถูกต้องหรือไม่
-จับเวลา (Timer)
-* แสดงเวลาที่ใช้เล่นในแต่ละด่าน
-สลับตัวอักษร (Shuffle Letters)
-* ฟีเจอร์สลับตำแหน่งตัวอักษรเพื่อช่วยให้มองคำง่ายขึ้น
 
+# Features
 
-# รายชื่อสมาชิก
+- **ตารางคำศัพท์ (Word Grid)**: ตารางแนวตั้งและแนวนอนให้เติมคำศัพท์ตามโจทย์
+- **ตัวอักษรสุ่ม (Random Letter Bank)**: ตัวอักษรสุ่มด้านล่างให้เลือกและเรียงคำ
+- **ตรวจสอบคำตอบ (Answer Check)**: ปุ่ม "CHECK" เพื่อตรวจสอบว่าคำที่เรียงถูกต้องหรือไม่
+- **จับเวลา (Timer)**: จำกัดเวลาในการเล่นแต่ละด่าน
+- **สลับตัวอักษร (Shuffle Letters)**: ฟีเจอร์สลับตำแหน่งตัวอักษรเพื่อช่วยให้มองคำง่ายขึ้น
 
-| รหัสนักศึกษา  | ชื่อ-นามสกุล               | หน้าที่                         |
-|----------------|----------------------------|------------------------|
-| 66130500074    | Ratchapon Klinprathum     | Business login (check win,draw word table), game manager  |
-| 66130500078    | Witchapon Kangwanpanitch  | Setting, shuffle Letter                     |
-| 66130500090    | Kandil Reemtohsun         | Soundeffect, background music               |
-| 66130500098    | Thanawat Cauynukul        | Ux/Ui, changebackground                     |
-| 66130500103    | Thanapat Khumpiboon       | Time, hints, how to play                    |
+# คลิปสาธิต
 
-# Week 1
-Initial Project
-
-# Week 2
-### Ratchapon Klinprathum
-> — เขียน docs 
-### Witchapon Kangwanpanitch
-> -- เพิ่ม page.js
-### Kandil Reemtohsun
-> -- ปรับปรุงปุ่มตั้งค่าใน gameplay
-### Thanawat Cauynukul
-> — ปรับปรุงปุ่มส่วน homepage
-### Thanapat Khumpiboon
-> -- ปรับปรุงปุ่มในส่วน tutorial
+# แรงบันดาลใจในการทำเกมนี้
