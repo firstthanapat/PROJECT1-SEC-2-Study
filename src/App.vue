@@ -100,7 +100,6 @@ const updatetime = () => {
 const formatTime = (Totaltime) => {
   const minutes = Math.floor(Totaltime / 60);
   const Seconds = Totaltime % 60;
-
   return `${minutes.toString().padStart(2, "0")}:${Seconds.toString().padStart(
     2,
     "0"
@@ -155,6 +154,7 @@ const unlockNextLevel = () => {
   if (!unlockedLevels.value.includes(nextLevel) && nextLevel <= totalLevels) {
     unlockedLevels.value.push(nextLevel)
   }
+  console.log(`unlocklevesarry${unlockedLevels.value}`)
 }
 
 // theme
@@ -226,7 +226,6 @@ const revealHintLetter = () => {
     gameManager.value.revealCell(randomCell.row, randomCell.col);
     removeCoin();
     countOfUsedHints();
-    console.log(amountOfUsedHints.value)
   }
 };
 
@@ -237,7 +236,6 @@ const checkLevel = () => {
     calculateScores();
     summary.value = true
   }
-  console.log(gameManager.value.currentLevel)
 }
 const handleHint = () => {
   if(gameManager.value.currentLevel === gameManager.value.levels.length - 1 && gameManager.value.isLevelComplete()){
@@ -246,33 +244,38 @@ const handleHint = () => {
     summary.value = true
   }
 }
- 
 const countWrongGuess = () => {
   if(!gameManager.value.checkWord(guessedWord.value)){
     amountOfWrongGuess.value = amountOfWrongGuess.value + 1
+    console.log(`amountOfwronghits=${amountOfWrongGuess.value}`)
   }
 }
-
 const countOfUsedHints = () => {
-  console.log(timeleft.value)
-  amountOfUsedHints .value = amountOfUsedHints .value + 1
+  amountOfUsedHints.value = amountOfUsedHints.value + 1
+  console.log(`amountOfUsedHints=${amountOfUsedHints.value}`)
+  console.log('Current Level:', gameManager.value.currentLevel);
+  console.log('Unlocked Levels length:', unlockedLevels.value.length);
+  console.log('Unlocked Levels: value', unlockedLevels.value);
 } 
-
 const addScore = () => {
-  if(timeleft.value <=60){
+  console.log('Current Level:', gameManager.value.currentLevel);
+  console.log('Unlocked Levels:', unlockedLevels.value.length);
+    if(gameManager.value.currentLevel + 1 == unlockedLevels.value.length){
+      if(timeleft.value <=60){
     roundScores.value = roundScores.value + 100
   }
-  else if(timeleft.value <=120){
+    else if(timeleft.value <=120){
     roundScores.value = roundScores.value + 150
   }
-  else if(timeleft.value <=180){
+    else if(timeleft.value <=180){
     roundScores.value = roundScores.value + 200
   }
-  console.log(roundScores.value)
-}
-
+  console.log(`plusscore+=${roundScores.value}`)
+    }
+  }
 const calculateScores = () => {
   finalScores.value = (roundScores.value + finalScores.value) - ((amountOfWrongGuess.value * 50)+(amountOfUsedHints.value * 100))
+  console.log(`calculateScores=${calculateScores}`)
 }
 
 </script>
