@@ -68,6 +68,7 @@ const nextLevel = () => {
   // hintUsed.value = false;
   addCoin();
   console.log(gameManager.value.currentLevel)
+  unlockNextLevel();
 };
 
 //Shuffle
@@ -144,7 +145,7 @@ const unlockedLevels = ref([1])
 const totalLevels = 10
 const goToLevel = (level) => {
   if (unlockedLevels.value.includes(level)) {
-    gameManager.value.getCurrentLevel(level - 1)
+    gameManager.value.currentLevel = level -1 
     gameManager.value.initializeRevealedCells()
     page.value = Page.Play
   }
