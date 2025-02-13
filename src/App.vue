@@ -34,6 +34,7 @@ let roundScores = ref(0);
 let summary = ref(false);
 let amountOfUsedHints = ref(0);
 let amountOfWrongGuess = ref(0);
+let finalScores = ref(0)
 //tutorial
 let OpenTutorial = ref(false)
 
@@ -274,19 +275,22 @@ const addScore = () => {
   console.log("Unlocked Levels:", unlockedLevels.value.length);
   if (gameManager.value.currentLevel + 1 == unlockedLevels.value.length) {
     if (timeLeft.value <= 60) {
-      roundScores.value = roundScores.value + 100;
+      roundScores.value = roundScores.value + 500;
     } else if (timeLeft.value <= 120) {
-      roundScores.value = roundScores.value + 150;
+      roundScores.value = roundScores.value + 750;
     } else if (timeLeft.value <= 180) {
-      roundScores.value = roundScores.value + 200;
+      roundScores.value = roundScores.value + 1000;
     }
-    console.log(`plusscore+=${roundScores.value}`);
   }
 };
 const calculateScores = () => {
-    roundScores.value - (amountOfWrongGuess.value * 50 + amountOfUsedHints.value * 100);
-  console.log(`calculateScores=${calculateScores}`);
+    roundScores.value = roundScores.value - (amountOfWrongGuess.value * 50 + amountOfUsedHints.value * 100);
+  console.log(`calculateScores=${finalScores.value}`);
 };
+const clearWrongGuessAndHints = () => {
+  amountOfWrongGuess.value = 0
+  amountOfUsedHints.value = 0
+}
 </script>
 
 <template>
@@ -703,7 +707,7 @@ const calculateScores = () => {
             <button
               @click="
                 page = Page.Home;
-                gameManager.resetGame();
+                gameManager.resetGame();clearWrongGuessAndHints();
                 summary = false;
               "
               class="btn bg-gray-800 hover:bg-gray-900 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
@@ -712,7 +716,7 @@ const calculateScores = () => {
             </button>
             <button
               @click="
-                gameManager.resetGame();
+                gameManager.resetGame();clearWrongGuessAndHints();
                 summary = false;
               "
               class="btn bg-blue-700 hover:bg-blue-800 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
