@@ -14,7 +14,7 @@
 
 - 074 - Business login (check win, draw word table), game manager
 - 078 - Hint function, Level, Coin, 
-- 090 - Music, sound effect, setting
+- 090 - Music, sound effect, setting,Select Level Page ,Unlocked Level
 - 098 - UX/UI, responsive, shuffles, characterList tutorial, Theme
 - 103 - Tutorial page, summary function, summary page, time expires result page, alert message
 
@@ -39,3 +39,10 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
 # คลิปสาธิต
 
 # แรงบันดาลใจในการทำเกมนี้
+
+[Words of Wonders: Crossword](https://apps.apple.com/us/app/words-of-wonders-crossword/id1369521645)
+
+# References
+
+- **Sound Effects and Background Music**
+  - Background  Music -- [Quirky Comedy Documentary](https://pixabay.com/music/comedy-quirky-comedy-documentary-155583/)
