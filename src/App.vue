@@ -30,7 +30,6 @@ let selectedTheme = ref("dark");
 // starter coin (hint)
 let coin = ref(500);
 //summary
-let finalScores = ref(0);
 let roundScores = ref(0);
 let summary = ref(false);
 let amountOfUsedHints = ref(0);
@@ -285,10 +284,7 @@ const addScore = () => {
   }
 };
 const calculateScores = () => {
-  finalScores.value =
-    roundScores.value +
-    finalScores.value -
-    (amountOfWrongGuess.value * 50 + amountOfUsedHints.value * 100);
+    roundScores.value - (amountOfWrongGuess.value * 50 + amountOfUsedHints.value * 100);
   console.log(`calculateScores=${calculateScores}`);
 };
 </script>
@@ -687,7 +683,7 @@ const calculateScores = () => {
             <p class="text-xl text-green-500">
               Final Score:
               <span class="text-yellow-500 font-semibold">{{
-                finalScores
+                roundScores
               }}</span>
             </p>
             <p class="text-xl text-green-500">
