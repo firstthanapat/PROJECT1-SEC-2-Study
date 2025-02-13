@@ -13,7 +13,7 @@
 # การแบ่งงาน
 
 - 074 - Business login (check win, draw word table), game manager
-- 078 - Hint function
+- 078 - Hint function, Level, Coin, 
 - 090 - Music, sound effect, setting
 - 098 - UX/UI, responsive, shuffles, characterList tutorial, Theme
 - 103 - Tutorial page, summary function, summary page, time expires result page, alert message
