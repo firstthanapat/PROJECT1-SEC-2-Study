@@ -167,10 +167,11 @@ const unlockNextLevel = () => {
 const colors = [
   { namecolor: "light" },
   { namecolor: "dark" },
+  { namecolor: "valentine" },
   { namecolor: "retro" },
   { namecolor: "synthwave" },
   { namecolor: "night" },
-  { namecolor: "valentine" },
+  
 ];
 const setTheme = (theme) => {
   selectedTheme.value = theme;
@@ -294,18 +295,18 @@ const clearWrongGuessAndHints = () => {
 </script>
 
 <template>
-  <div class="bg-base-200 relative" :data-theme="selectedTheme">
+  <div class="bg-base-200 relative w-full" :data-theme="selectedTheme">
     <!-- Home Page -->
-    <div class="hero min-h-screen" v-if="page === Page.Home">
+    <div class="hero min-h-screen w-full"  v-if="page === Page.Home">
       <div class="hero-content text-center">
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1 flex-wrap md:gap-2">
             <div
               v-for="(letter, index) in 'Study Words'"
               :key="index"
-              class="bg-white text-black p-1 min-w-8 rounded mt-auto"
+              class="bg-white text-black p-1 min-w-6 rounded mt-auto md:min-w-7 lg:min-w-10"
             >
-              <p v-if="letter !== ' '">
+              <p v-if="letter !== ' '" class="text-base md:text-xl lg:text-2xl">
                 {{ letter }}
               </p>
             </div>
@@ -339,7 +340,7 @@ const clearWrongGuessAndHints = () => {
       <!-- Tutorial -->
       <div v-if="OpenTutorial" class="fixed inset-0 bg-gray-600 bg-opacity-75 flex justify-center items-center z-50"
         @click="OpenTutorial = false">
-        <div class="overflow-y-scroll h-4/5 p-16 rounded-lg shadow-xl max-w-3xl w-full relative"
+        <div class="overflow-y-scroll h-5/7 p-10 rounded-lg shadow-xl max-w-3xl w-90 relative md:h-4/5 md:p-15 md:w-full"
           :data-theme="selectedTheme" @click.stop>
           <div>
             <h2 class="text-3xl font-bold text-center mb-6">How to Play</h2>
@@ -368,15 +369,15 @@ const clearWrongGuessAndHints = () => {
     <div
       class="h-screen flex flex-col justify-center items-center"
       v-if="page === Page.SelectLevel"
-    >
-      <h1 class="text-3xl font-bold mb-4">Select Level</h1>
+     >
+      <h1 class="text-2xl font-bold mb-6 md:text-3xl lg:text-4xl">Select Level</h1>
       <div class="grid grid-cols-5 gap-4">
         <button
           v-for="level in totalLevels"
           :key="level"
           @click="goToLevel(level)"
           :class="[
-            'w-16 h-16 text-xl font-bold rounded-lg transition-all',
+            'w-13 h-13 text-xl font-bold rounded-lg transition-all md:w-17 md:h-17 lg:w-19 lg:h-19',
             unlockedLevels.includes(level)
               ? 'bg-green-500 text-white'
               : 'bg-gray-500 text-gray-300 cursor-not-allowed',
@@ -385,12 +386,12 @@ const clearWrongGuessAndHints = () => {
           {{ level }}
         </button>
       </div>
-      <button class="mt-6 btn btn-secondary" @click="page = Page.Home">
+      <button class="mt-8 btn btn-secondary" @click="page = Page.Home">
         Back to Home
       </button>
     </div>
     <!-- Game Page -->
-    <div class="h-screen p-4" v-if="page === Page.Play">
+    <div class="h-screen p-4 w-full" v-if="page === Page.Play">
       <!-- Background Music -->
       <audio
         ref="audioElement"
@@ -431,9 +432,9 @@ const clearWrongGuessAndHints = () => {
       <!-- Settings Modal -->
       <div
         v-if="isSettingsOpen"
-        class="fixed inset-0 bg-black/30 flex justify-center items-center"
-      >
-        <div class="bg-white p-6 rounded-lg shadow-lg w-96 relative">
+        class="fixed inset-0 bg-black/30 flex justify-center items-center "
+       >
+        <div class="bg-white p-6 rounded-lg shadow-lg w-75 relative md:w-96">
           <button
             class="absolute top-2 right-2 btn btn-sm btn-circle"
             @click="isSettingsOpen = false"
@@ -487,12 +488,12 @@ const clearWrongGuessAndHints = () => {
             </div>
             <ul
               tabindex="0"
-              class="dropdown-content rounded-box z-[1] py-2 w-35 h-auto mr-2 mt-3 rounded-md shadow-lg"
+              class="dropdown-content rounded-box z-[1] py-2 w-35 h-auto mr-2 mt-3 rounded-md shadow-lg "
               :data-theme="selectedTheme"
             >
               <li
                 v-for="(color, index) in colors"
-                class="p-2 rounded-md my-2 mx-2 pl-3 text-sm hover:bg-gray-200"
+                class="p-2 rounded-md my-2 mx-2 pl-3 text-sm hover:bg-gray-200 cursor-pointer"
                 @click="setTheme(color.namecolor)"
                 :key="index"
                 :class="
@@ -511,11 +512,11 @@ const clearWrongGuessAndHints = () => {
         </div>
       </div>
 
-      <div>
+      <div >
         <!-- Words Table -->
-        <div class="hero mt-15 ml-10">
+        <div class="hero mt-10  md:ml-10 lg:ml-10 md:mt-15">
           <div class="hero-content">
-            <div class="flex flex-col gap-2 min-w-[350px] min-h-[350px]">
+            <div class="flex flex-col gap-2 md:min-w-[290px] md:min-h-[290px]  lg:min-w-[350px] lg:min-h-[350px] ">
               <div
                 v-for="(row, rowIndex) in gameManager.getCurrentGame().grid"
                 :key="rowIndex"
@@ -525,7 +526,7 @@ const clearWrongGuessAndHints = () => {
                   v-for="(cell, cellIndex) in row"
                   :key="cellIndex"
                   :class="[
-                    'w-12 h-12  flex items-center justify-center flex-shrink-0',
+                    'w-11 h-11  flex items-center justify-center flex-shrink-0 md:w-13 md:h-13 lg:w-14 lg:h-14',
                   ]"
                 >
                   <div
@@ -554,25 +555,25 @@ const clearWrongGuessAndHints = () => {
         </div>
 
         <!-- Input for guessing words -->
-        <div class="flex flex-col justify-center items-center gap-2 mt-12">
-          <div class="flex mb-4">
-            <div class="mr-20">
+        <div class="flex flex-col justify-center items-center gap-2 mt-12 ">
+          <div class="flex md:mb-4 lg:mb-4">
+            <div class="mr-14 ml-2 md:mr-18">
               <button
                 @click="
                   shuffleCurrentWord();
                   shuffleSound();
                 "
-                class="px-4 py-2 bg-green-500 text-white cursor-pointer rounded-full bg-transparent border border-2 border-gray"
+                class="px-3 py-2 bg-green-500 text-white cursor-pointer rounded-full bg-transparent border border-2 border-gray w-13 md:w-15 md:px-4 "
               >
-                <Shuffle :data-theme="selectedTheme"></Shuffle>
+                <Shuffle :data-theme="selectedTheme" ></Shuffle>
               </button>
             </div>
-            <ul class="flex gap-3 flex-wrap justify-center mr-20">
+            <ul class="grid grid-cols-2 gap-3 flex-wrap justify-center mr-15 md:flex md:mr-20">
               <li
                 v-for="(char, index) in currentLevelWord"
                 :key="index"
                 @click="selectChar(char)"
-                class="flex justify-center items-center w-12 h-12 bg-blue-500 text-white rounded-full cursor-pointer hover:bg-blue-400 transition duration-200"
+                class="flex justify-center items-center w-12 h-12  bg-blue-500 text-white rounded-full cursor-pointer hover:bg-blue-400 transition duration-200"
               >
                 {{ char }}
               </li>
@@ -584,7 +585,7 @@ const clearWrongGuessAndHints = () => {
                 handleHint();
               "
               :disabled="coin < 200"
-              class="w-14 h-14 bg-yellow-400 text-white font-bold rounded-full flex items-center justify-center shadow-lg hover:bg-yellow-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all"
+              class="w-12 h-12 bg-yellow-400 text-white font-bold rounded-full flex items-center justify-center shadow-lg hover:bg-yellow-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all md:h-13 md:w-13 lg:w-13 lg:h-13"
             >
               💡 <span></span>
             </button>
@@ -594,17 +595,18 @@ const clearWrongGuessAndHints = () => {
               'text-yellow-500': alertMessage === 'Correct!',
               'text-red-600': alertMessage === 'incorrect',
             }"
-            class="text-center text-red-600 font-semibold text-xl mt-4 min-w-[30px] min-h-[30px]"
+            class=" text-center text-red-600 font-semibold text-xl min-w-[30px] min-h-[30px] md:mt-4 lg:mt-4"
           >
             {{ alertMessage }}
           </div>
-          <div class="flex items-center justify-center w-full mt-10 ml-40">
+          <div class="flex flex-col items-center justify-center w-full  md:flex-row md:mt-10 md:ml-40">
             <input
               v-model="guessedWord"
               @keyup.enter="submitWord"
               placeholder="Enter a word"
               class="input w-70"
             />
+            <div class="mt-5 md:mt-0 lg:mt-0">
             <button
               @click="
                 submitWord();
@@ -626,9 +628,10 @@ const clearWrongGuessAndHints = () => {
               Clear
             </button>
           </div>
+          </div>
         </div>
 
-        <div class="flex justify-center mt-15">
+        <div class="flex justify-center  mt-8 md:mt-15">
           <button
             @click="
               nextLevel();
@@ -647,15 +650,15 @@ const clearWrongGuessAndHints = () => {
         v-if="timeLeft === 0"
         class="fixed inset-0 flex items-center justify-center bg-black/70 text-white text-center"
       >
-        <div class="bg-gray-800 p-10 rounded-xl shadow-lg w-[500px]">
-          <h1 class="text-4xl font-bold mb-8">Time's Up!</h1>
+        <div class="bg-gray-800 p-10 rounded-xl shadow-lg w-[350px] md:w-[500px]">
+          <h1 class="text-3xl font-bold mb-8 md:text-4xl">Time's Up!</h1>
           <div class="flex gap-6 justify-center">
             <button
               @click="
                 page = Page.Home;
                 gameManager.resetGame();
               "
-              class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-lg transition duration-300 ease-in-out"
+              class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-base transition duration-300 ease-in-out md:text-lg"
             >
               Home
             </button>
@@ -664,7 +667,7 @@ const clearWrongGuessAndHints = () => {
                 gameManager.resetGame();
                 resetTime();
               "
-              class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-lg transition duration-300 ease-in-out"
+              class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-base transition duration-300 ease-in-out md:text-lg"
             >
               Try Again
             </button>
@@ -677,26 +680,26 @@ const clearWrongGuessAndHints = () => {
         class="fixed inset-0 bg-black/50 flex justify-center items-center"
       >
         <div
-          class="bg-white p-12 rounded-lg shadow-xl w-[500px] text-center space-y-6"
+          class="bg-white p-9 rounded-lg shadow-xl w-[300px] text-center space-y-6 md:w-[500px] md:p-12"
         >
-          <h2 class="text-4xl font-bold text-green-600 mb-6">
+          <h2 class="text-3xl font-bold text-green-600 mb-6 md:text-4xl">
             Congratulations!
           </h2>
-          <p class="text-2xl text-green-500 mb-4">You completed all levels!</p>
+          <p class="text-xl text-green-500 mb-4 md:text-2xl">You completed all levels!</p>
           <div class="space-y-4">
-            <p class="text-xl text-green-500">
+            <p class=" text-green-500 text-lg md:text-xl">
               Final Score:
               <span class="text-yellow-500 font-semibold">{{
                 roundScores
               }}</span>
             </p>
-            <p class="text-xl text-green-500">
+            <p class="text-base text-green-500 md:text-xl">
               Hints Used:
               <span class="text-yellow-500 font-semibold">{{
                 amountOfUsedHints
               }}</span>
             </p>
-            <p class="text-xl text-green-500">
+            <p class="text-base text-green-500 md:text-xl">
               Wrong Guesses:
               <span class="text-yellow-500 font-semibold">{{
                 amountOfWrongGuess
@@ -710,7 +713,7 @@ const clearWrongGuessAndHints = () => {
                 gameManager.resetGame();clearWrongGuessAndHints();
                 summary = false;
               "
-              class="btn bg-gray-800 hover:bg-gray-900 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
+              class="btn bg-gray-800 hover:bg-gray-900 text-white px-7 py-5 text-base rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 md:text-lg md:px-12"
             >
               Home
             </button>
@@ -719,7 +722,7 @@ const clearWrongGuessAndHints = () => {
                 gameManager.resetGame();clearWrongGuessAndHints();
                 summary = false;
               "
-              class="btn bg-blue-700 hover:bg-blue-800 text-white px-12 py-5 text-lg rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105"
+              class="btn bg-blue-700 hover:bg-blue-800 text-white px-7 py-5 text-base rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 md:text-lg md:px-12"
             >
               Play Again
             </button>

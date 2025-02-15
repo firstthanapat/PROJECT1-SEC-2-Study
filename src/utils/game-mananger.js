@@ -144,7 +144,6 @@ export class GameManager {
       )
     );
   }
-
   getCurrentGame() {
     return {
       grid: this.levels[this.currentLevel].grid,
