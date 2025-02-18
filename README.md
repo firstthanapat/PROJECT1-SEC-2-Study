@@ -49,3 +49,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
 
 - **Sound Effects and Background Music**
   - Background  Music -- [Quirky Comedy Documentary](https://pixabay.com/music/comedy-quirky-comedy-documentary-155583/)
+  - Shuffle Sound -- [Select sound by u_2fbuaev0zn](https://pixabay.com/sound-effects/select-sound-121244/)
+  - Hint Sound -- [UI_Correct_button2](https://pixabay.com/sound-effects/ui-correct-button2-103167/)
+  - Next Sound -- [success 1](https://pixabay.com/sound-effects/success-1-6297/)
+  - Click Sound -- [Modern click box check](https://mixkit.co/free-sound-effects/click/)
