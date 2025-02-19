@@ -230,16 +230,14 @@ export class GameManager {
       }
     }
   }
-  
 
-  // ฟังก์ชันเปิดตัวอักษร (Hint)
   revealCell(row, col) {
-    const currentGame = this.getCurrentGame(); // ดึงค่าเกมปัจจุบัน
+    const currentGame = this.getCurrentGame();
     if (
-        currentGame.revealedCells[row] && // ตรวจ row
-        currentGame.revealedCells[row][col] !== undefined // ตรวจ cell 
+        currentGame.revealedCells[row] &&
+        currentGame.revealedCells[row][col] !== undefined 
     ) {
-        currentGame.revealedCells[row][col] = true; // เปิดตัวอักษร
+        currentGame.revealedCells[row][col] = true;
     } else {
         console.error(`revealCell(${row}, ${col}) failed: Out of bounds`);
     }
