@@ -10,7 +10,7 @@
 | 66130500098    | Thanawat Cauynukul          | Kan             | 20%              |
 | 66130500103    | Thanapat Khumpiboon         | firstthanapat   | 20%              |
 
-## รายชื่อสมาชิก
+## การแบ่งงาน
 
 - 074 - Business login (check win, draw word table), game manager
 - 078 - Hint function, Level, Coin
