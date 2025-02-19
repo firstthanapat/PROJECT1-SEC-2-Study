@@ -119,7 +119,15 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-<h1 align='center'>Demo Video</h1>
+<h3 align='center'>Time's up </h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmesrc/timesup.png" width="1000px" /></td>
+    <td>เมื่อเวลาจะแสดงหน้าที่ขึ้นมา ซึ่งสามารถเลือกที่จะกลับไปหน้า home page หรือ จะเลือกเริ่มเล่นใหม่ได้<td>
+  </tr>
+</table>
+
+## Demo Video
 **Demo Video : [Click here to see the demo video](https://www.youtube.com/watch?v=x2mTInpUGx4)**
 
 ## Inspiration
