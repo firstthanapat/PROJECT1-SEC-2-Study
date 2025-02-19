@@ -30,7 +30,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
 
 ## Features
 
-<h1 align='center'>BackgroundMusic</h1>
+<h3 align='center'>BackgroundMusic</h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/Backgroundmusic.png" width="1000px" /></td>
@@ -38,7 +38,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-<h1 align='center'>SoundEffect</h1>
+<h3 align='center'>SoundEffect</h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/soundeffect.png" width="1000px" /></td>
@@ -46,7 +46,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-<h1 align='center'>SelectLevel</h1>
+<h3 align='center'>SelectLevel</h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/SelectLevel.png" width="1000px" /></td>
@@ -54,7 +54,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-<h1 align='center'>Word Grid</h1>
+<h3 align='center'>Word Grid</h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/wordgrid.png" width="1000px" /></td>
@@ -62,7 +62,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-<h1 align='center'>Random Letter</h1>
+<h3 align='center'>Random Letter</h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/randomletter.png" width="1000px" /></td>
@@ -70,7 +70,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-<h1 align='center'>Answer Check</h1>
+<h3 align='center'>Answer Check</h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/check.png" width="1000px" /></td>
@@ -78,7 +78,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-<h1 align='center'>Timer</h1>
+<h3 align='center'>Timer</h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/Timer.png" width="1000px" /></td>
@@ -87,7 +87,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
 </table>
 
 
-<h1 align='center'>Shuffle Letters </h1>
+<h3 align='center'>Shuffle Letters </h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/shuffle.png" width="1000px" /></td>
@@ -95,7 +95,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-<h1 align='center'>Summary</h1>
+<h3 align='center'>Summary</h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/summary.png" width="1000px" /></td>
@@ -103,7 +103,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-<h1 align='center'>Hint</h1>
+<h3 align='center'>Hint</h3>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/hint.png" width="1000px" /></td>
@@ -114,12 +114,12 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
 <h1 align='center'>Demo Video</h1>
 **Demo Video : [Click here to see the demo video](https://www.youtube.com/watch?v=x2mTInpUGx4)**
 
-<h1 align='center'>Inspiration</h1>
+## Inspiration
 
 [Words of Wonders: Crossword](https://apps.apple.com/us/app/words-of-wonders-crossword/id1369521645)
 - **ตารางคำศัพท์, ปุ่ม shuffle, hint, การใช้ hint จาก coin**
 
-<h1 align='center'>References</h1>
+## References
 
 - **Sound Effects and Background Music**
   - Background  Music -- [Quirky Comedy Documentary](https://pixabay.com/music/comedy-quirky-comedy-documentary-155583/)
