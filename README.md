@@ -1,6 +1,6 @@
 # PROJECT1-SEC-2-Study
 
-<h1 align='center'>รายชื่อสมาชิก</h1>
+## รายชื่อสมาชิก
 
 | รหัสนักศึกษา  | ชื่อ-นามสกุล               | GitHub Username | สัดส่วนการทำงาน |
 |----------------|----------------------------|-----------------|------------------|
@@ -10,7 +10,7 @@
 | 66130500098    | Thanawat Cauynukul          | Kan             | 20%              |
 | 66130500103    | Thanapat Khumpiboon         | firstthanapat   | 20%              |
 
-<h1 align='center'>การแบ่งงาน</h1>
+## รายชื่อสมาชิก
 
 - 074 - Business login (check win, draw word table), game manager
 - 078 - Hint function, Level, Coin, 
@@ -18,19 +18,19 @@
 - 098 - UX/UI, responsive, shuffles, characterList tutorial, Theme
 - 103 - Tutorial page, summary function, summary page, time expires result page, alert message
 
-<h1 align='center'>รายละเอียด Project</h1>
+## รายละเอียด Project
 
 ## Study Words
 Project นี้ เป็นเกมแนวจัดเรียงคำ (Word Puzzle) โดยผู้เล่นต้องใช้ทักษะการจัดเรียงตัวอักษรเพื่อสร้างคำที่ถูกต้องจากตัวอักษรที่ถูกสุ่มมา มีฟีเจอร์เสริมอย่างการสับเปลี่ยนตัวอักษร (Shuffle) และการใช้คำใบ้ (Hint) ที่ช่วยให้ผู้เล่นสามารถแก้ปริศนาได้ง่ายขึ้น โดยมีการสะสมคะแนนและเงินในเกมเพื่อใช้ในการซื้อคำใบ้ในระดับที่ยากขึ้น เกมนี้เหมาะสำหรับผู้ที่ชอบท้าทายตัวเองในการแก้ปริศนาคำศัพท์และพัฒนาทักษะทางภาษา.
 
-<h1 align='center'>How to Play</h1>
+## How to Play
 * ผู้เล่นจะกดเลือกและเรียงตัวอักษรจากด้านล่างเพื่อสร้างคำศัพท์
 * เมื่อคิดว่าคำที่สร้างถูกต้อง ให้กดปุ่ม "CHECK" เพื่อตรวจสอบ
 * หากคำที่เรียงถูกต้อง คำศัพท์จะถูกเติมลงในตารางด้านบนในตำแหน่งที่เหมาะ
 
-<h1 align='center'>Features</h1>
+## Features
 
-## BackgroundMusic
+<h1 align='center'>BackgroundMusic</h1>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/Backgroundmusic.png" width="1000px" /></td>
@@ -38,15 +38,15 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-## SoundEffect
+<h1 align='center'>SoundEffect</h1>
 <table>
   <tr align='center'>
-    <td><img src="/readmesrc/Backgroundmusic.png" width="1000px" /></td>
+    <td><img src="/readmesrc/soundeffect.png" width="1000px" /></td>
     <td>เมื่อมีการกดclickปุ่มจะมี soundeffect ได้แก่ปุ่ม play,tutorial,shuffle,hint,check,clear,next ซึ่งสามารถจะเลือกเปิดหรือปิดได้ตามใจชอบ</td>
   </tr>
 </table>
 
-## SelectLevel
+<h1 align='center'>SelectLevel</h1>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/SelectLevel.png" width="1000px" /></td>
@@ -54,7 +54,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-## Word Grid
+<h1 align='center'>Word Grid</h1>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/wordgrid.png" width="1000px" /></td>
@@ -62,7 +62,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-## Random Letter 
+<h1 align='center'>Random Letter</h1>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/randomletter.png" width="1000px" /></td>
@@ -70,7 +70,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-## Answer Check
+<h1 align='center'>Answer Check</h1>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/check.png" width="1000px" /></td>
@@ -78,7 +78,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-## Timer
+<h1 align='center'>Timer</h1>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/Timer.png" width="1000px" /></td>
@@ -87,7 +87,7 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
 </table>
 
 
-## Shuffle Letters
+<h1 align='center'>Shuffle Letters </h1>
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/shuffle.png" width="1000px" /></td>
@@ -95,12 +95,21 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
   </tr>
 </table>
 
-- **ตารางคำศัพท์ (Word Grid)**: ตารางแนวตั้งและแนวนอนให้เติมคำศัพท์ตามโจทย์
-- **ตัวอักษรสุ่ม (Random Letter Bank)**: ตัวอักษรสุ่มด้านล่างให้เลือกและเรียงคำ
-- **ตรวจสอบคำตอบ (Answer Check)**: ปุ่ม "CHECK" เพื่อตรวจสอบว่าคำที่เรียงถูกต้องหรือไม่
-- **จับเวลา (Timer)**: จำกัดเวลาในการเล่นแต่ละด่าน
-- **สลับตัวอักษร (Shuffle Letters)**: ฟีเจอร์สลับตำแหน่งตัวอักษรเพื่อช่วยให้มองคำง่ายขึ้น
-- **สรุปคะแนน (Summary)**: มีการคำนวนคะแนนหลังจากเล่นครบทั้ง 10 ด่าน
+<h1 align='center'>Summary</h1>
+<table>
+  <tr align='center'>
+    <td><img src="/readmesrc/summary.png" width="1000px" /></td>
+    <td>มีการคำนวนคะแนนหลังจากเล่นครบทั้ง 10 ด่าน<td>
+  </tr>
+</table>
+
+<h1 align='center'>Hint</h1>
+<table>
+  <tr align='center'>
+    <td><img src="/readmesrc/hint.png" width="1000px" /></td>
+    <td><td>
+  </tr>
+</table>
 
 <h1 align='center'>Demo Video</h1>
 **Demo Video : [Click here to see the demo video](https://www.youtube.com/watch?v=x2mTInpUGx4)**
