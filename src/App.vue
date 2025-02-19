@@ -34,7 +34,6 @@ let roundScores = ref(0);
 let summary = ref(false);
 let amountOfUsedHints = ref(0);
 let amountOfWrongGuess = ref(0);
-let finalScores = ref(0)
 //tutorial
 let OpenTutorial = ref(false)
 
