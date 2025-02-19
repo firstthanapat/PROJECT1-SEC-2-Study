@@ -216,14 +216,12 @@ const countOfUsedHints = () => {
   amountOfUsedHints.value = amountOfUsedHints.value + 1;
 };
 const addScore = () => {
-  if (gameManager.value.currentLevel + 1 == unlockedLevels.value.length) {
-    if (timeLeft.value <= 60) {
-      roundScores.value = roundScores.value + 500;
-    } else if (timeLeft.value <= 120) {
-      roundScores.value = roundScores.value + 750;
-    } else if (timeLeft.value <= 180) {
-      roundScores.value = roundScores.value + 1000;
-    }
+  if (timeLeft.value <= 60) {
+    roundScores.value = roundScores.value + 500;
+  } else if (timeLeft.value <= 120) {
+    roundScores.value = roundScores.value + 750;
+  } else if (timeLeft.value <= 180) {
+    roundScores.value = roundScores.value + 1000;
   }
 };
 const calculateScores = () => {
