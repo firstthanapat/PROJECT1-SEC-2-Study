@@ -66,7 +66,6 @@ const nextLevel = () => {
   resetTime();
   gameManager.value.nextLevel();
   currentLevelWord.value = gameManager.value.shuffleWord();
-  // hintUsed.value = false;
   addCoin();
   unlockNextLevel();
 };
@@ -172,42 +171,6 @@ const colors = [
 const setTheme = (theme) => {
   selectedTheme.value = theme;
 };
-
-// // hint function
-// const revealHintLetter = () => {
-//   if (hintUsed.value) return; // ใช้ Hint ได้แค่ครั้งเดียว
-
-//   const currentGame = gameManager.value.getCurrentGame();
-//   const hiddenCells = [];
-
-//   // ค้นหาตัวอักษรที่ยังไม่ถูกเปิด
-//   for (let rowIndex = 0; rowIndex < currentGame.grid.length; rowIndex++) {
-//     for (let cellIndex = 0; cellIndex < currentGame.grid[rowIndex].length; cellIndex++) {
-//       if (
-//         currentGame.grid[rowIndex][cellIndex] !== "" &&
-//         currentGame.revealedCells[rowIndex] && // undefined row
-//         currentGame.revealedCells[rowIndex][cellIndex] === false
-//       ) {
-//         hiddenCells.push({ rowIndex, cellIndex });
-//       }
-//     }
-//   }
-
-//   if (hiddenCells.length > 0) {
-//     const randomCell = hiddenCells[Math.floor(Math.random() * hiddenCells.length)];
-
-//     // ตรวจสอบก่อนเรียก revealCell
-//     if (
-//       currentGame.revealedCells[randomCell.rowIndex] &&
-//       currentGame.revealedCells[randomCell.rowIndex][randomCell.cellIndex] !== undefined
-//     ) {
-//       gameManager.value.revealCell(randomCell.rowIndex, randomCell.cellIndex);
-//       hintUsed.value = true;
-//     } else {
-//       console.error("Error: Trying to reveal an invalid cell");
-//     }
-//   }
-// };
 
 // Hint Function
 const revealHintLetter = () => {
