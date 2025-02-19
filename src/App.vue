@@ -54,12 +54,10 @@ const submitWord = () => {
 
 const addCoin = () => {
   coin.value += 150;
-  console.log(`current coin: ${coin.value}`);
 };
 
 const removeCoin = () => {
   coin.value -= 200;
-  console.log(`current coin: ${coin.value}`);
 };
 let interval;
 
@@ -70,7 +68,6 @@ const nextLevel = () => {
   currentLevelWord.value = gameManager.value.shuffleWord();
   // hintUsed.value = false;
   addCoin();
-  console.log(gameManager.value.currentLevel);
   unlockNextLevel();
 };
 
@@ -160,7 +157,6 @@ const unlockNextLevel = () => {
   if (!unlockedLevels.value.includes(nextLevel) && nextLevel <= totalLevels) {
     unlockedLevels.value.push(nextLevel);
   }
-  console.log(`unlocklevesarry${unlockedLevels.value}`);
 };
 
 // theme
@@ -261,19 +257,12 @@ const handleHint = () => {
 const countWrongGuess = () => {
   if (!gameManager.value.checkWord(guessedWord.value)) {
     amountOfWrongGuess.value = amountOfWrongGuess.value + 1;
-    console.log(`amountOfwronghits=${amountOfWrongGuess.value}`);
   }
 };
 const countOfUsedHints = () => {
   amountOfUsedHints.value = amountOfUsedHints.value + 1;
-  console.log(`amountOfUsedHints=${amountOfUsedHints.value}`);
-  console.log("Current Level:", gameManager.value.currentLevel);
-  console.log("Unlocked Levels length:", unlockedLevels.value.length);
-  console.log("Unlocked Levels: value", unlockedLevels.value);
 };
 const addScore = () => {
-  console.log("Current Level:", gameManager.value.currentLevel);
-  console.log("Unlocked Levels:", unlockedLevels.value.length);
   if (gameManager.value.currentLevel + 1 == unlockedLevels.value.length) {
     if (timeLeft.value <= 60) {
       roundScores.value = roundScores.value + 500;
@@ -286,7 +275,6 @@ const addScore = () => {
 };
 const calculateScores = () => {
     roundScores.value = roundScores.value - (amountOfWrongGuess.value * 50 + amountOfUsedHints.value * 100);
-  console.log(`calculateScores=${finalScores.value}`);
 };
 const clearWrongGuessAndHints = () => {
   amountOfWrongGuess.value = 0
