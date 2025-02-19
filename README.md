@@ -13,7 +13,7 @@
 ## รายชื่อสมาชิก
 
 - 074 - Business login (check win, draw word table), game manager
-- 078 - Hint function, Level, Coin, 
+- 078 - Hint function, Level, Coin
 - 090 - Music, sound effect, setting,Select Level Page ,Unlocked Level
 - 098 - UX/UI, responsive, shuffles, characterList tutorial, Theme
 - 103 - Tutorial page, summary function, summary page, time expires result page, alert message
@@ -107,7 +107,15 @@ Project นี้ เป็นเกมแนวจัดเรียงคำ (
 <table>
   <tr align='center'>
     <td><img src="/readmesrc/hint.png" width="1000px" /></td>
-    <td><td>
+    <td>ฟีเจอร์ที่ช่วยให้ผู้เล่นเปิดตัวอักษรในเกมเพื่อหาคำศัพท์ในเกม<td>
+  </tr>
+</table>
+
+<h3 align='center'>Coin</h3>
+<table>
+  <tr align='center'>
+    <td><img src="/readmesrc/coin.png" width="1000px" /></td>
+    <td>สกุลเงินในเกมที่ผู้เล่นสามารถใช้เพื่อซื้อสิ่งต่างๆ (Hint)<td>
   </tr>
 </table>
 
