@@ -207,16 +207,6 @@ const checkLevel = () => {
     summary.value = true;
   }
 };
-const handleHint = () => {
-  if (
-    gameManager.value.currentLevel === gameManager.value.levels.length - 1 &&
-    gameManager.value.isLevelComplete()
-  ) {
-    addScore();
-    calculateScores();
-    summary.value = true;
-  }
-};
 const countWrongGuess = () => {
   if (!gameManager.value.checkWord(guessedWord.value)) {
     amountOfWrongGuess.value = amountOfWrongGuess.value + 1;
@@ -533,7 +523,7 @@ const clearWrongGuessAndHints = () => {
               @click="
                 revealHintLetter();
                 hintSound();
-                handleHint();
+                checkLevel();
               "
               :disabled="coin < 200"
               class="w-12 h-12 bg-yellow-400 text-white font-bold rounded-full flex items-center justify-center shadow-lg hover:bg-yellow-500 disabled:bg-gray-400 disabled:cursor-not-allowed transition-all md:h-13 md:w-13 lg:w-13 lg:h-13"
