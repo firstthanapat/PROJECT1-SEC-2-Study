@@ -107,6 +107,10 @@ const formatTime = (totalTime) => {
     "0"
   )}`;
 };
+const retryLevel = () => {
+  gameManager.value.initializeRevealedCells(); 
+  page.value = Page.Play; 
+};
 
 //Background music
 const bgmVolume = ref(100);
@@ -201,6 +205,7 @@ const checkLevel = () => {
     gameManager.value.currentLevel === gameManager.value.levels.length - 1 &&
     gameManager.value.isLevelComplete()
   ) {
+    clearInterval(interval)
     addScore();
     calculateScores();
     summary.value = true;
@@ -602,7 +607,7 @@ const clearWrongGuessAndHints = () => {
             </button>
             <button
               @click="
-                gameManager.resetGame();
+                retryLevel();
                 resetTime();
               "
               class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-base transition duration-300 ease-in-out md:text-lg"
