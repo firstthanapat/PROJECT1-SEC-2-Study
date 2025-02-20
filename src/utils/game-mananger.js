@@ -263,4 +263,8 @@ export class GameManager {
     this.currentLevel = 0;
     this.initializeRevealedCells();
   }
+
+  resetLevel() {
+    this.initializeRevealedCells();
+  }
 }

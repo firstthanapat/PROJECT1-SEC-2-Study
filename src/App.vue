@@ -107,10 +107,6 @@ const formatTime = (totalTime) => {
     "0"
   )}`;
 };
-const retryLevel = () => {
-  gameManager.value.initializeRevealedCells(); 
-  page.value = Page.Play; 
-};
 
 //Background music
 const bgmVolume = ref(100);
@@ -238,7 +234,7 @@ const clearWrongGuessAndHints = () => {
 </script>
 
 <template>
-  <div class="bg-base-200 relative w-full" :data-theme="selectedTheme">
+  <div class="bg-base-200 relative" :data-theme="selectedTheme">
     <!-- Home Page -->
     <div class="hero min-h-screen w-full"  v-if="page === Page.Home">
       <div class="hero-content text-center">
@@ -334,7 +330,7 @@ const clearWrongGuessAndHints = () => {
       </button>
     </div>
     <!-- Game Page -->
-    <div class="h-screen p-4 w-full" v-if="page === Page.Play">
+    <div class="min-h-screen p-4 w-full" v-if="page === Page.Play">
       <!-- Background Music -->
       <audio
         ref="audioElement"
@@ -457,7 +453,7 @@ const clearWrongGuessAndHints = () => {
 
       <div >
         <!-- Words Table -->
-        <div class="hero mt-10  md:ml-10 lg:ml-10 md:mt-15">
+        <div class="grid place-items-center mt-10 md:ml-10 lg:ml-10 md:mt-15">
           <div class="hero-content">
             <div class="flex flex-col gap-2 md:min-w-[270px] md:min-h-[270px]  lg:min-w-[270px] lg:min-h-[270px] ">
               <div
@@ -542,7 +538,7 @@ const clearWrongGuessAndHints = () => {
           >
             {{ alertMessage }}
           </div>
-          <div class="flex flex-col items-center justify-center w-full  md:flex-row md:mt-10 md:ml-40">
+          <div class="flex flex-col items-center justify-center md:flex-row md:mt-10 md:ml-40">
             <input
               v-model="guessedWord"
               @keyup.enter="submitWord"
@@ -597,17 +593,14 @@ const clearWrongGuessAndHints = () => {
           <h1 class="text-3xl font-bold mb-8 md:text-4xl">Time's Up!</h1>
           <div class="flex gap-6 justify-center">
             <button
-              @click="
-                page = Page.Home;
-                gameManager.resetGame();
-              "
+              @click="page = Page.Home;"
               class="btn bg-gray-600 hover:bg-gray-700 px-8 py-4 text-base transition duration-300 ease-in-out md:text-lg"
             >
               Home
             </button>
             <button
               @click="
-                retryLevel();
+                gameManager.resetLevel();
                 resetTime();
               "
               class="btn bg-blue-600 hover:bg-blue-700 px-8 py-4 text-base transition duration-300 ease-in-out md:text-lg"
