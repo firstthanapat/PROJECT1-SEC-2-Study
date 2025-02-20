@@ -454,7 +454,7 @@ const clearWrongGuessAndHints = () => {
         <!-- Words Table -->
         <div class="hero mt-10  md:ml-10 lg:ml-10 md:mt-15">
           <div class="hero-content">
-            <div class="flex flex-col gap-2 md:min-w-[290px] md:min-h-[290px]  lg:min-w-[350px] lg:min-h-[350px] ">
+            <div class="flex flex-col gap-2 md:min-w-[270px] md:min-h-[270px]  lg:min-w-[270px] lg:min-h-[270px] ">
               <div
                 v-for="(row, rowIndex) in gameManager.getCurrentGame().grid"
                 :key="rowIndex"
